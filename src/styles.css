@@ -343,6 +343,13 @@
   font-weight: 400;
 }
 
+.intro-line {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.35rem 0.7rem;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .intro {
     transition: none;

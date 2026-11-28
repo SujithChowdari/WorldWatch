@@ -25,11 +25,25 @@ export function Shell({ children, events }: { children: ReactNode; events?: Reac
   const pathname = useRouterState({ select: (state) => state.location.pathname });
 
   return (
-    <div className={events ? "app-frame with-events bg-bg text-fg" : "app-frame bg-bg text-fg"}>
+    <div className="app-shell bg-bg text-fg">
+      <header className="top-bar">
+        <Link to="/events" search={{ q: "" }} className="flex min-w-0 items-center gap-2.5">
+          <span className="brand-mark" aria-hidden="true">
+            <Globe2 className="size-4" />
+          </span>
+          <span className="truncate font-display text-lg leading-none tracking-tight">Watch The World</span>
+        </Link>
+        <nav className="flex shrink-0 items-center gap-4 text-sm text-muted" aria-label="Legal">
+          <Link to="/privacy" className="hover:text-fg">
+            Privacy
+          </Link>
+          <Link to="/terms" className="hover:text-fg">
+            Terms
+          </Link>
+        </nav>
+      </header>
+      <div className={events ? "app-frame with-events" : "app-frame"}>
       <aside className="nav-rail" aria-label="Primary">
-        <div className="brand-mark" aria-hidden="true">
-          <Globe2 className="size-4" />
-        </div>
         <nav className="flex flex-col items-center gap-1">
           {NAV.map((item) => {
             const Icon = item.icon;
@@ -51,11 +65,6 @@ export function Shell({ children, events }: { children: ReactNode; events?: Reac
       </aside>
       {events ? <aside className="events-panel">{events}</aside> : null}
       <div className="stage-col">
-        <header className="flex h-14 shrink-0 items-center border-b border-line bg-bg/90 px-4 backdrop-blur-md lg:hidden">
-          <Link to="/" className="font-display text-lg leading-tight tracking-tight">
-            Watch The World
-          </Link>
-        </header>
         <div className={events ? "stage-fill" : "min-h-0 flex-1 overflow-y-auto pb-20 lg:pb-0"}>{children}</div>
       </div>
       <nav
@@ -85,6 +94,7 @@ export function Shell({ children, events }: { children: ReactNode; events?: Reac
           })}
         </ul>
       </nav>
+      </div>
       <a
         href="https://buymeacoffee.com/sujithchowdari"
         target="_blank"
@@ -104,17 +114,9 @@ export function Footer() {
     <footer className="border-t border-line px-4 py-8 text-sm text-muted">
       <div className="mx-auto flex max-w-3xl flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <p>Public events, named sources, no account required.</p>
-        <div className="flex gap-4">
-          <Link to="/sources" className="hover:text-fg">
-            Sources
-          </Link>
-          <Link to="/privacy" className="hover:text-fg">
-            Privacy
-          </Link>
-          <Link to="/terms" className="hover:text-fg">
-            Terms
-          </Link>
-        </div>
+        <Link to="/sources" className="hover:text-fg">
+          Sources
+        </Link>
       </div>
     </footer>
   );

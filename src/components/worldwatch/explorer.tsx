@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
-import { useMemo, useState } from "react";
+import { useMemo, useState, type Dispatch, type SetStateAction } from "react";
 import { applyQuery, type TimeWindow } from "@/lib/worldwatch/filter";
-import { CATEGORY_LABEL, dotClass, placeLabel, whenLabel } from "@/lib/worldwatch/format";
+import { whenLabel } from "@/lib/worldwatch/format";
 import type { DailyBriefing, EventCategory, WorldEvent, WorldSnapshot } from "@/lib/worldwatch/types";
 import { EventCard } from "./event-card";
 import { EventMap } from "./event-map";
@@ -132,7 +132,7 @@ function Tools({
   search: string;
   setSearch: (value: string) => void;
   selected: WorldEvent | null;
-  setSelectedId: (id: string | null) => void;
+  setSelectedId: Dispatch<SetStateAction<string | null>>;
   quiet: WorldSnapshot["sources"];
   onReset: () => void;
 }) {
@@ -189,7 +189,6 @@ function Tools({
         ) : null}
       </div>
       <div className="events-scroll space-y-2 p-3 pb-24 lg:pb-3">
-        {selected ? <SelectedDetail event={selected} onClose={() => setSelectedId(null)} /> : null}
         {filtered.length === 0 ? (
           <p className="rounded-2xl border border-line bg-bg p-4 text-sm text-muted">
             Nothing in this window matched. Widen When, or another feed may still be loading its first snapshot.
@@ -200,7 +199,7 @@ function Tools({
               key={event.id}
               event={event}
               selected={event.id === selected?.id}
-              onSelect={(item) => setSelectedId(item.id)}
+              onSelect={(item) => setSelectedId((current) => (current === item.id ? null : item.id))}
             />
           ))
         )}
@@ -235,58 +234,6 @@ function countCategories(events: WorldEvent[]): Record<EventCategory, number> {
   const counts: Record<EventCategory, number> = { earthquake: 0, wildfire: 0, weather: 0, news: 0 };
   for (const event of events) counts[event.category] += 1;
   return counts;
-}
-
-function SelectedDetail({ event, onClose }: { event: WorldEvent; onClose: () => void }) {
-  return (
-    <div className="rounded-2xl border border-line bg-bg p-4">
-      <div className="flex items-start justify-between gap-3">
-        <div>
-          <p className="flex items-center gap-2 text-xs tracking-wide text-muted">
-            <span className={`size-2 rounded-full ${dotClass(event.category)}`} aria-hidden="true" />
-            {CATEGORY_LABEL[event.category]}
-          </p>
-          <h2 className="mt-1 text-lg text-fg">{event.title}</h2>
-        </div>
-        <button type="button" onClick={onClose} className="min-h-11 px-2 text-sm text-muted">
-          Close
-        </button>
-      </div>
-      <p className="mt-2 text-sm text-muted">{placeLabel(event)}</p>
-      <p className="mt-2 text-sm leading-relaxed">{event.summary}</p>
-      <dl className="mt-3 space-y-1 text-xs text-muted">
-        <div className="flex justify-between gap-3">
-          <dt>Occurred</dt>
-          <dd className="tabular-nums text-fg">{whenLabel(event.occurredAt)}</dd>
-        </div>
-        <div className="flex justify-between gap-3">
-          <dt>Published</dt>
-          <dd className="tabular-nums text-fg">{whenLabel(event.publishedAt)}</dd>
-        </div>
-        <div className="flex justify-between gap-3">
-          <dt>Updated</dt>
-          <dd className="tabular-nums text-fg">{whenLabel(event.updatedAt)}</dd>
-        </div>
-      </dl>
-      <div className="mt-3 flex flex-wrap gap-2">
-        <Link
-          to="/events/$eventId"
-          params={{ eventId: event.id }}
-          className="inline-flex min-h-11 items-center rounded-full bg-accent px-4 text-sm text-accent-ink"
-        >
-          Full record
-        </Link>
-        <a
-          href={event.source.url}
-          target="_blank"
-          rel="noreferrer"
-          className="inline-flex min-h-11 items-center rounded-full border border-line px-4 text-sm"
-        >
-          {event.source.name}
-        </a>
-      </div>
-    </div>
-  );
 }
 
 function BriefingTease({ briefing }: { briefing: DailyBriefing }) {

@@ -27,14 +27,9 @@ export function Shell({ children, events }: { children: ReactNode; events?: Reac
   return (
     <div className={events ? "app-frame with-events bg-bg text-fg" : "app-frame bg-bg text-fg"}>
       <aside className="nav-rail" aria-label="Primary">
-        <Link
-          to="/events"
-          search={{ q: "" }}
-          aria-label="Watch The World"
-          className="mb-2 flex size-11 items-center justify-center rounded-2xl bg-surface text-accent"
-        >
-          <Globe2 className="size-5" aria-hidden="true" />
-        </Link>
+        <div className="brand-mark" aria-hidden="true">
+          <Globe2 className="size-4" />
+        </div>
         <nav className="flex flex-col items-center gap-1">
           {NAV.map((item) => {
             const Icon = item.icon;

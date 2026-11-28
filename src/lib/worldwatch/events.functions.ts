@@ -90,14 +90,3 @@ export const getBriefing = createServerFn({ method: "GET" }).handler(async () =>
   const { buildBriefing } = await import("./briefing");
   return buildBriefing(await loadSnapshot());
 });
-
-export const explainWorldEvent = createServerFn({ method: "POST" })
-  .validator((input: unknown) => {
-    const id = input && typeof input === "object" && "id" in input ? String((input as { id: unknown }).id) : "";
-    if (!/^[\w.-]{3,180}$/.test(id)) throw new Error("Invalid event id");
-    return { id };
-  })
-  .handler(async ({ data }) => {
-    const { explainEvent } = await import("./explain.server");
-    return explainEvent(data.id);
-  });

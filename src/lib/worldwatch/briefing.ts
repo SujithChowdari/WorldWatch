@@ -87,6 +87,5 @@ export function buildBriefing(snapshot: WorldSnapshot, now = Date.now()): DailyB
       }))
       .sort((a, b) => b.count - a.count)
       .slice(0, 8),
-    narrative: null,
   };
 }

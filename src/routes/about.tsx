@@ -31,7 +31,7 @@ function AboutPage() {
             . Watch The World does not carry over that platform’s cameras, scanners or other sensitive tools.
           </p>
           <p>
-            Every record keeps the link it came from. An explanation, when you ask for one, is written only from that record. If a feed fails, the others stay up.
+            Every record keeps the link it came from. The site shows that source record and does not add its own interpretation. If a feed fails, the others stay up.
           </p>
           <p className="text-muted">
             Magnitude is not damage. A hotspot is not a confirmed fire. A headline is not a verified fact.

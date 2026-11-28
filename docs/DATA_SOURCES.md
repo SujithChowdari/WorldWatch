@@ -12,5 +12,3 @@ Watch The World reads public feeds used by the OSIRIS platform for earthquakes, 
 | BBC, Guardian, Al Jazeera, CNA, Africanews RSS | Headlines | ~5 min | No coordinates invented; articles not reproduced |
 
 Country assignment uses the source’s place label (the text after the last comma, or a GDACS country name). Coordinates near a border are not assigned to a country.
-
-AI explanations are optional, server-side, and withheld if they do not match the response schema. They are cached per event version.

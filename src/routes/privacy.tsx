@@ -6,7 +6,8 @@ export const Route = createFileRoute("/privacy")({
   head: () =>
     pageMeta({
       title: "Privacy — Watch The World",
-      description: "Watch The World does not require an account. Event explanations are optional and are not tied to a profile.",
+      description:
+        "Watch The World does not require an account. This notice explains the limited technical data the site handles.",
       path: "/privacy",
     }),
   component: PrivacyPage,
@@ -17,14 +18,31 @@ function PrivacyPage() {
     <Shell>
       <main className="mx-auto max-w-2xl space-y-4 px-4 py-10 leading-relaxed">
         <h1 className="text-4xl">Privacy</h1>
-        <p>Watch The World is usable without an account. It does not ask for your name, email or location.</p>
         <p>
-          Asking for an explanation sends the event identifier to the server. The server loads the public record itself and may send that record to an AI provider. The request is not stored as a user profile. Explanations are cached against the event so the same record is not regenerated for every visitor.
+          Watch The World is a public information site. You can use it without an account. It does not ask for your name, email, phone number or precise location, and it does not build a profile of you.
         </p>
         <p>
-          Standard server logs may include an IP address for abuse limits. Watch The World does not sell personal information and does not run advertising trackers.
+          The events themselves come from public agencies and newsrooms, not from visitors. The site shows those records and the link back. It does not generate extra commentary about them.
         </p>
-        <p className="text-muted">This notice describes the product as shipped. It is not legal advice.</p>
+        <h2 className="pt-2 text-2xl">Connection data</h2>
+        <p>
+          When your browser loads a page, the host (Vercel) and this site may process ordinary connection data: IP address, user agent, the page requested, and the time of the request. That data is used to deliver the site, apply abuse limits, and keep the service secure. It is not sold, and it is not used for advertising.
+        </p>
+        <p>
+          Watch The World does not run advertising or analytics trackers. The public pages do not require a sign-in cookie. If your browser stores something, it is only what the host or your browser needs to load the page.
+        </p>
+        <h2 className="pt-2 text-2xl">Other sites</h2>
+        <p>
+          A source link, the Buy Me a Coffee button, and the OSIRIS credit leave this site. Those services have their own privacy notices. A donation is handled by Buy Me a Coffee, not stored here.
+        </p>
+        <h2 className="pt-2 text-2xl">Contact</h2>
+        <p>
+          Privacy questions can be sent to{" "}
+          <a className="text-accent" href="mailto:sinusujith@gmail.com">
+            sinusujith@gmail.com
+          </a>
+          . This notice describes how the site works. It is not legal advice.
+        </p>
       </main>
       <Footer />
     </Shell>

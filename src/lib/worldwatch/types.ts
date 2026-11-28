@@ -66,18 +66,6 @@ export interface WorldSnapshot {
   generatedAt: string;
 }
 
-export interface Explanation {
-  whatHappened: string;
-  where: string;
-  when: string;
-  whatWeKnow: string[];
-  whatWeDoNotKnow: string[];
-  whyItMatters: string;
-  sources: { name: string; url: string }[];
-  generatedAt: string;
-  model: string;
-}
-
 export interface DailyBriefing {
   generatedAt: string;
   coveragePeriod: string;
@@ -87,7 +75,6 @@ export interface DailyBriefing {
   environmental: BriefingItem[];
   developments: BriefingItem[];
   regional: { countryCode: string; countryName: string; count: number }[];
-  narrative: Explanation | null;
 }
 
 export interface BriefingItem {

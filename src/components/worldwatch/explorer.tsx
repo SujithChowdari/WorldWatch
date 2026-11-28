@@ -5,7 +5,6 @@ import { CATEGORY_LABEL, dotClass, placeLabel, whenLabel } from "@/lib/worldwatc
 import type { DailyBriefing, EventCategory, WorldEvent, WorldSnapshot } from "@/lib/worldwatch/types";
 import { EventCard } from "./event-card";
 import { EventMap } from "./event-map";
-import { ExplainButton } from "./explain";
 import { Shell } from "./shell";
 
 const WINDOWS: { id: TimeWindow; label: string }[] = [
@@ -286,7 +285,6 @@ function SelectedDetail({ event, onClose }: { event: WorldEvent; onClose: () => 
           {event.source.name}
         </a>
       </div>
-      <ExplainButton eventId={event.id} />
     </div>
   );
 }

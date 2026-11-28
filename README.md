@@ -4,7 +4,7 @@ Public global events, with the source attached.
 
 Watch The World is a map and briefing for earthquakes (USGS), satellite hotspots (NASA FIRMS), severe weather and environmental alerts (NASA EONET, GDACS, NOAA/NWS), and headlines from named newsrooms. It follows the public-feed side of [OSIRIS](https://github.com/simplifaisoul/osiris) and leaves out cameras, flight tracking, scanners and other reconnaissance tools.
 
-No account is required. An “Explain this event” note is optional and is written only from the record on screen.
+No account is required. Each record stays tied to the public source it came from.
 
 ## What a record will not do
 

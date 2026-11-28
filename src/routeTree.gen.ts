@@ -24,7 +24,6 @@ import { Route as EventsIndexRouteImport } from './routes/events/index'
 import { Route as EventsEventIdRouteImport } from './routes/events/$eventId'
 import { Route as ApiWorldwatchBriefingRouteImport } from './routes/api/worldwatch/briefing'
 import { Route as ApiWorldwatchEventsRouteImport } from './routes/api/worldwatch/events'
-import { Route as ApiWorldwatchExplainRouteImport } from './routes/api/worldwatch/explain'
 import { Route as ApiWorldwatchEventsEventIdRouteImport } from './routes/api/worldwatch/events/$eventId'
 
 const IndexRoute = IndexRouteImport.update({
@@ -102,11 +101,6 @@ const ApiWorldwatchEventsRoute = ApiWorldwatchEventsRouteImport.update({
   path: '/api/worldwatch/events',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ApiWorldwatchExplainRoute = ApiWorldwatchExplainRouteImport.update({
-  id: '/api/worldwatch/explain',
-  path: '/api/worldwatch/explain',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const ApiWorldwatchEventsEventIdRoute =
   ApiWorldwatchEventsEventIdRouteImport.update({
     id: '/$eventId',
@@ -130,7 +124,6 @@ export interface FileRoutesByFullPath {
   '/events/': typeof EventsIndexRoute
   '/api/worldwatch/briefing': typeof ApiWorldwatchBriefingRoute
   '/api/worldwatch/events': typeof ApiWorldwatchEventsRouteWithChildren
-  '/api/worldwatch/explain': typeof ApiWorldwatchExplainRoute
   '/api/worldwatch/events/$eventId': typeof ApiWorldwatchEventsEventIdRoute
 }
 export interface FileRoutesByTo {
@@ -149,7 +142,6 @@ export interface FileRoutesByTo {
   '/events': typeof EventsIndexRoute
   '/api/worldwatch/briefing': typeof ApiWorldwatchBriefingRoute
   '/api/worldwatch/events': typeof ApiWorldwatchEventsRouteWithChildren
-  '/api/worldwatch/explain': typeof ApiWorldwatchExplainRoute
   '/api/worldwatch/events/$eventId': typeof ApiWorldwatchEventsEventIdRoute
 }
 export interface FileRoutesById {
@@ -169,7 +161,6 @@ export interface FileRoutesById {
   '/events/': typeof EventsIndexRoute
   '/api/worldwatch/briefing': typeof ApiWorldwatchBriefingRoute
   '/api/worldwatch/events': typeof ApiWorldwatchEventsRouteWithChildren
-  '/api/worldwatch/explain': typeof ApiWorldwatchExplainRoute
   '/api/worldwatch/events/$eventId': typeof ApiWorldwatchEventsEventIdRoute
 }
 export interface FileRouteTypes {
@@ -190,7 +181,6 @@ export interface FileRouteTypes {
     | '/events/'
     | '/api/worldwatch/briefing'
     | '/api/worldwatch/events'
-    | '/api/worldwatch/explain'
     | '/api/worldwatch/events/$eventId'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -209,7 +199,6 @@ export interface FileRouteTypes {
     | '/events'
     | '/api/worldwatch/briefing'
     | '/api/worldwatch/events'
-    | '/api/worldwatch/explain'
     | '/api/worldwatch/events/$eventId'
   id:
     | '__root__'
@@ -228,7 +217,6 @@ export interface FileRouteTypes {
     | '/events/'
     | '/api/worldwatch/briefing'
     | '/api/worldwatch/events'
-    | '/api/worldwatch/explain'
     | '/api/worldwatch/events/$eventId'
   fileRoutesById: FileRoutesById
 }
@@ -248,7 +236,6 @@ export interface RootRouteChildren {
   EventsIndexRoute: typeof EventsIndexRoute
   ApiWorldwatchBriefingRoute: typeof ApiWorldwatchBriefingRoute
   ApiWorldwatchEventsRoute: typeof ApiWorldwatchEventsRouteWithChildren
-  ApiWorldwatchExplainRoute: typeof ApiWorldwatchExplainRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -358,13 +345,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiWorldwatchEventsRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/worldwatch/explain': {
-      id: '/api/worldwatch/explain'
-      path: '/api/worldwatch/explain'
-      fullPath: '/api/worldwatch/explain'
-      preLoaderRoute: typeof ApiWorldwatchExplainRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/api/worldwatch/events/$eventId': {
       id: '/api/worldwatch/events/$eventId'
       path: '/$eventId'
@@ -402,7 +382,6 @@ const rootRouteChildren: RootRouteChildren = {
   EventsIndexRoute: EventsIndexRoute,
   ApiWorldwatchBriefingRoute: ApiWorldwatchBriefingRoute,
   ApiWorldwatchEventsRoute: ApiWorldwatchEventsRouteWithChildren,
-  ApiWorldwatchExplainRoute: ApiWorldwatchExplainRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

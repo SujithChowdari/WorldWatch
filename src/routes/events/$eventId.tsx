@@ -1,5 +1,4 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ExplainButton } from "@/components/worldwatch/explain";
 import { Footer, Shell } from "@/components/worldwatch/shell";
 import { getEvent } from "@/lib/worldwatch/events.functions";
 import { absoluteTime, CATEGORY_LABEL, placeLabel, verificationLabel } from "@/lib/worldwatch/format";
@@ -111,7 +110,6 @@ function EventPage() {
             </ul>
           </section>
         ) : null}
-        <ExplainButton eventId={event.id} />
         <p className="mt-6 text-xs text-muted">{event.source.attribution}</p>
       </main>
       <Footer />

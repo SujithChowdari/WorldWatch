@@ -145,6 +145,7 @@ export function EventMap({
       let fitting = false;
       const fitGlobe = () => {
         if (!map || fitted || fitting) return;
+        if (map.getProjection()?.type !== "globe") return;
         fitting = true;
         map.resize();
         fitting = false;
@@ -152,7 +153,7 @@ export function EventMap({
         const size = Math.min(canvas.clientWidth, canvas.clientHeight);
         if (size < 240) return;
         fitted = true;
-        const zoom = Math.log2((size * 0.92 * Math.PI) / 512);
+        const zoom = Math.log2((size * 0.78 * Math.PI) / 512);
         const center: [number, number] = [12, 8];
         fitRef.current = { center, zoom };
         map.jumpTo({ center, zoom, pitch: 0, bearing: 0 });
@@ -163,15 +164,20 @@ export function EventMap({
       map.on("idle", fitGlobe);
       map.on("style.load", () => {
         if (!map) return;
-        map.setProjection({ type: "globe" });
-        if (map.getLayer("background")) map.setPaintProperty("background", "background-color", "#d7e6c4");
-        if (map.getLayer("water")) map.setPaintProperty("water", "fill-color", "#2f86d4");
-        map.setSky({
-          "sky-color": color("--color-bg", "#071018"),
-          "horizon-color": "#8fd4ff",
-          "sky-horizon-blend": 0.65,
-          "atmosphere-blend": ["interpolate", ["linear"], ["zoom"], 0, 1, 4, 0.75, 8, 0],
-        });
+        try {
+          map.setProjection({ type: "globe" });
+          if (map.getLayer("background")) map.setPaintProperty("background", "background-color", "#d7e6c4");
+          if (map.getLayer("water")) map.setPaintProperty("water", "fill-color", "#2f86d4");
+          map.setSky({
+            "sky-color": color("--color-bg", "#071018"),
+            "horizon-color": "#9fd8ff",
+            "sky-horizon-blend": 0.2,
+            "atmosphere-blend": ["interpolate", ["linear"], ["zoom"], 0, 0.3, 5, 0.12, 8, 0],
+          });
+        } catch {
+          map.setProjection({ type: "globe" });
+        }
+        map.once("idle", fitGlobe);
       });
       map.on("load", () => {
         if (!map) return;

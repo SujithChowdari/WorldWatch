@@ -129,14 +129,16 @@ function Tools({
 }) {
   return (
     <div className="flex flex-col lg:h-full lg:min-h-0 lg:flex-1">
-      <div className="shrink-0 space-y-4 border-b border-line px-4 py-4">
-        <div>
-          <h1 className="font-display text-2xl leading-tight">Events</h1>
-          <p className="mt-1 text-sm text-muted">The globe and the list are the same events. News without a point stays in the list.</p>
+      <div className="shrink-0 space-y-2 border-b border-line px-3 py-2">
+        <div className="flex items-baseline justify-between gap-2">
+          <h1 className="font-display text-lg leading-none">Events</h1>
+          <button type="button" onClick={onReset} className="text-xs text-accent">
+            Reset view
+          </button>
         </div>
-        <p className="text-xs tabular-nums text-muted">
-          {counts.earthquake} quakes · {counts.wildfire} hotspots · {counts.weather} storms · {counts.news} headlines
-          <span className="block pt-1">Updated {whenLabel(snapshot.generatedAt)}</span>
+        <p className="text-[11px] leading-snug tabular-nums text-muted">
+          {counts.earthquake} quakes · {counts.wildfire} hotspots · {counts.weather} storms · {counts.news} headlines ·{" "}
+          {whenLabel(snapshot.generatedAt)}
         </p>
         <label className="block">
           <span className="sr-only">Search events</span>
@@ -144,12 +146,12 @@ function Tools({
             value={search}
             onChange={(event) => setSearch(event.target.value)}
             placeholder="Search place, source, headline"
-            className="min-h-11 w-full rounded-xl border border-line bg-bg px-3 text-sm text-fg placeholder:text-muted"
+            className="h-8 w-full rounded-lg border border-line bg-bg px-2.5 text-xs text-fg placeholder:text-muted"
           />
         </label>
         <fieldset>
-          <legend className="text-xs tracking-wide text-muted">Events</legend>
-          <div className="filter-grid mt-2" role="group" aria-label="Event category">
+          <legend className="text-[11px] text-muted">Events</legend>
+          <div className="filter-grid mt-1" role="group" aria-label="Event category">
             {CATS.filter((item) => !lockCategory || item.id === category || item.id === "all").map((item) => (
               <FilterButton key={item.id} pressed={category === item.id} onClick={() => setCategory(item.id)}>
                 {item.label}
@@ -158,8 +160,8 @@ function Tools({
           </div>
         </fieldset>
         <fieldset>
-          <legend className="text-xs tracking-wide text-muted">When</legend>
-          <div className="filter-grid mt-2" role="group" aria-label="Time window">
+          <legend className="text-[11px] text-muted">When</legend>
+          <div className="filter-grid mt-1" role="group" aria-label="Time window">
             {WINDOWS.map((item) => (
               <FilterButton key={item.id} pressed={window === item.id} onClick={() => setWindow(item.id)}>
                 {item.label}
@@ -167,22 +169,17 @@ function Tools({
             ))}
           </div>
         </fieldset>
-        <div className="flex items-center justify-between gap-3 text-xs text-muted">
-          <span>
-            {mappedCount} on the globe
-            {filtered.length - mappedCount > 0 ? ` · ${filtered.length - mappedCount} without a point` : ""}
-          </span>
-          <button type="button" onClick={onReset} className="min-h-11 px-2 text-fg">
-            Reset view
-          </button>
-        </div>
+        <p className="text-[11px] text-muted">
+          {mappedCount} on the globe
+          {filtered.length - mappedCount > 0 ? ` · ${filtered.length - mappedCount} without a point` : ""}
+        </p>
         {quiet.length > 0 ? (
-          <p className="text-sm text-muted">
+          <p className="text-[11px] leading-snug text-muted">
             No response from {quiet.map((source) => source.name).join(" and ")}. The other feeds are still shown.
           </p>
         ) : null}
       </div>
-      <div className="events-scroll space-y-3 p-4 pb-24 lg:pb-4">
+      <div className="events-scroll space-y-2 p-3 pb-24 lg:pb-3">
         {selected ? <SelectedDetail event={selected} onClose={() => setSelectedId(null)} /> : null}
         {filtered.length === 0 ? (
           <p className="rounded-2xl border border-line bg-bg p-4 text-sm text-muted">

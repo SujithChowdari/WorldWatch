@@ -36,11 +36,7 @@ function IntroPage() {
       <img src="/intro-map.jpg" alt="" className="intro-map" />
       <div className="intro-copy">
         <h1>Watch The World</h1>
-        <p className="intro-line">
-          <span>Global events.</span>
-          <span aria-hidden="true">·</span>
-          <span>A window to the global events</span>
-        </p>
+        <p>A window to the global events</p>
       </div>
     </main>
   );

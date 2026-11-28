@@ -1,6 +1,5 @@
 import { createFileRoute, notFound } from "@tanstack/react-router";
 import { Explorer } from "@/components/worldwatch/explorer";
-import { Shell } from "@/components/worldwatch/shell";
 import { getSnapshot } from "@/lib/worldwatch/events.functions";
 import { CATEGORY_LABEL } from "@/lib/worldwatch/format";
 import type { EventCategory } from "@/lib/worldwatch/types";
@@ -24,8 +23,8 @@ export const Route = createFileRoute("/category/$category")({
     meta: [
       {
         title: loaderData
-          ? `${CATEGORY_LABEL[loaderData.category]} — WorldWatch`
-          : "Category — WorldWatch",
+          ? `${CATEGORY_LABEL[loaderData.category]} — Watch The World`
+          : "Category — Watch The World",
       },
       { name: "description", content: "Events from one public category, with the same source limits as the map." },
     ],
@@ -35,9 +34,5 @@ export const Route = createFileRoute("/category/$category")({
 
 function CategoryPage() {
   const { category, snapshot } = Route.useLoaderData();
-  return (
-    <Shell>
-      <Explorer snapshot={snapshot} initialCategory={category} lockCategory />
-    </Shell>
-  );
+  return <Explorer snapshot={snapshot} initialCategory={category} lockCategory />;
 }

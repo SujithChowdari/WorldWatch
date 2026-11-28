@@ -8,13 +8,13 @@ export const Route = createRootRoute({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "WorldWatch" },
+      { title: "Watch The World" },
       {
         name: "description",
         content:
           "Explore live global events, understand developments, and follow the public sources behind them.",
       },
-      { name: "theme-color", content: "#0b1220" },
+      { name: "theme-color", content: "#071018" },
     ],
     links: [
       { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },

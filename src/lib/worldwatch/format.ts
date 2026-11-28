@@ -24,7 +24,7 @@ export function absoluteTime(iso: string | null): string {
   return `${date.toISOString().slice(0, 16).replace("T", " ")} UTC`;
 }
 
-export function placeLabel(event: WorldEvent): string {
+export function placeLabel(event: { location: WorldEvent["location"] }): string {
   if (event.location.name) return event.location.name;
   if (event.location.countryName) return event.location.countryName;
   if (event.location.latitude !== undefined && event.location.longitude !== undefined) {

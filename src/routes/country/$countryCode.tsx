@@ -14,7 +14,7 @@ export const Route = createFileRoute("/country/$countryCode")({
   head: ({ loaderData }) => ({
     meta: [
       {
-        title: loaderData?.country ? `${loaderData.country.name} — WorldWatch` : "Country — WorldWatch",
+        title: loaderData?.country ? `${loaderData.country.name} — Watch The World` : "Country — Watch The World",
       },
       {
         name: "description",
@@ -32,7 +32,7 @@ function CountryPage() {
       <Shell>
         <main className="mx-auto max-w-2xl px-4 py-16">
           <h1 className="text-3xl">Unknown country code</h1>
-          <p className="mt-3 text-muted">WorldWatch only lists countries it can name from source labels.</p>
+          <p className="mt-3 text-muted">Watch The World only lists countries it can name from source labels.</p>
         </main>
       </Shell>
     );

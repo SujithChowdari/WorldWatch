@@ -1,6 +1,6 @@
-# WorldWatch data sources
+# Watch The World data sources
 
-WorldWatch reads public feeds used by the OSIRIS platform for earthquakes, hotspots, weather and news. It does not expose OSIRIS reconnaissance, CCTV, aviation, scanner or sanctions tools.
+Watch The World reads public feeds used by the OSIRIS platform for earthquakes, hotspots, weather and news. It does not expose OSIRIS reconnaissance, CCTV, aviation, scanner or sanctions tools.
 
 | Source | What is shown | Cache | Notes |
 | --- | --- | --- | --- |

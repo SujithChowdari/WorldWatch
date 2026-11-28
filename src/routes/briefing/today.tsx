@@ -7,7 +7,7 @@ export const Route = createFileRoute("/briefing/today")({
   loader: () => getBriefing(),
   head: () => ({
     meta: [
-      { title: "Today’s briefing — WorldWatch" },
+      { title: "Today’s briefing — Watch The World" },
       {
         name: "description",
         content:

@@ -1,6 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Explorer } from "@/components/worldwatch/explorer";
-import { Footer, Shell } from "@/components/worldwatch/shell";
 import { getSnapshot } from "@/lib/worldwatch/events.functions";
 
 export const Route = createFileRoute("/events/")({
@@ -10,7 +9,7 @@ export const Route = createFileRoute("/events/")({
   loader: () => getSnapshot(),
   head: () => ({
     meta: [
-      { title: "Events — WorldWatch" },
+      { title: "Events — Watch The World" },
       { name: "description", content: "Recent public events with source, time and place. The list works without the map." },
     ],
   }),
@@ -20,10 +19,5 @@ export const Route = createFileRoute("/events/")({
 function EventsPage() {
   const snapshot = Route.useLoaderData();
   const { q } = Route.useSearch();
-  return (
-    <Shell>
-      <Explorer snapshot={snapshot} initialSearch={q} />
-      <Footer />
-    </Shell>
-  );
+  return <Explorer snapshot={snapshot} initialSearch={q} />;
 }

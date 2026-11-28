@@ -4,8 +4,8 @@ import { Footer, Shell } from "@/components/worldwatch/shell";
 export const Route = createFileRoute("/privacy")({
   head: () => ({
     meta: [
-      { title: "Privacy — WorldWatch" },
-      { name: "description", content: "WorldWatch does not require an account. Event explanations are optional and not tied to a profile." },
+      { title: "Privacy — Watch The World" },
+      { name: "description", content: "Watch The World does not require an account. Event explanations are optional and not tied to a profile." },
     ],
   }),
   component: PrivacyPage,
@@ -16,12 +16,12 @@ function PrivacyPage() {
     <Shell>
       <main className="mx-auto max-w-2xl space-y-4 px-4 py-10 leading-relaxed">
         <h1 className="text-4xl">Privacy</h1>
-        <p>WorldWatch is usable without an account. It does not ask for your name, email or location.</p>
+        <p>Watch The World is usable without an account. It does not ask for your name, email or location.</p>
         <p>
           Asking for an explanation sends the event identifier to the server. The server loads the public record itself and may send that record to an AI provider. The request is not stored as a user profile. Explanations are cached against the event so the same record is not regenerated for every visitor.
         </p>
         <p>
-          Standard server logs may include an IP address for abuse limits. WorldWatch does not sell personal information and does not run advertising trackers.
+          Standard server logs may include an IP address for abuse limits. Watch The World does not sell personal information and does not run advertising trackers.
         </p>
         <p className="text-muted">This notice describes the product as shipped. It is not legal advice.</p>
       </main>

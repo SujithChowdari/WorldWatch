@@ -1,7 +1,7 @@
 import { dedupeByHeadline, firmsObservedAt, locationFromNamedPlace, safeEventId, stripHtml, toIso, truncate } from "./normalize";
 import type { EventCategory, SourceHealth, WorldEvent, WorldSnapshot } from "./types";
 
-const UA = "WorldWatch/1.0 (public events reader)";
+const UA = "Watch The World/1.0 (public events reader)";
 
 type CacheBox<T> = {
   data: T | null;
@@ -25,6 +25,28 @@ async function readText(url: string, timeoutMs: number, headers?: Record<string,
 async function readJson<T>(url: string, timeoutMs: number, headers?: Record<string, string>): Promise<T> {
   const text = await readText(url, timeoutMs, headers);
   return JSON.parse(text) as T;
+}
+
+const NWS_HEADERS = {
+  Accept: "application/geo+json",
+  "User-Agent": "Watch The World public events (contact: sinusujith@gmail.com)",
+};
+
+const zonePointCache = new Map<string, { latitude: number; longitude: number } | null>();
+
+async function mapLimit<T, R>(items: T[], limit: number, task: (item: T) => Promise<R>): Promise<R[]> {
+  const results = new Array<R>(items.length);
+  let next = 0;
+  await Promise.all(
+    Array.from({ length: Math.min(limit, items.length) }, async () => {
+      while (next < items.length) {
+        const index = next;
+        next += 1;
+        results[index] = await task(items[index] as T);
+      }
+    }),
+  );
+  return results;
 }
 
 async function loadSource(
@@ -201,15 +223,15 @@ function parseCsvLine(line: string): string[] {
 
 async function loadFires(): Promise<WorldEvent[]> {
   const urls = [
-    "https://firms.modaps.eosdis.nasa.gov/data/active_fire/suomi-npp-viirs-c2/csv/SUOMI_VIIRS_C2_Global_24h.csv",
     "https://firms.modaps.eosdis.nasa.gov/data/active_fire/modis-c6.1/csv/MODIS_C6_1_Global_24h.csv",
+    "https://firms.modaps.eosdis.nasa.gov/data/active_fire/noaa-20-viirs-c2/csv/J1_VIIRS_C2_Global_24h.csv",
   ];
   let text = "";
   let instrument = "VIIRS";
   let lastError: Error | null = null;
   for (const url of urls) {
     try {
-      text = await readText(url, 14_000);
+      text = await readText(url, 20_000);
       if (text.includes("latitude") && text.length > 200) {
         instrument = url.includes("MODIS") ? "MODIS" : "VIIRS";
         break;
@@ -298,7 +320,7 @@ const EONET_SKIP = new Set(["wildfires", "earthquakes"]);
 async function loadEonet(): Promise<WorldEvent[]> {
   const payload = await readJson<{ events?: EonetEvent[] }>(
     "https://eonet.gsfc.nasa.gov/api/v3/events?status=open&limit=80",
-    10_000,
+    8_000,
   );
   const fetchedAt = new Date().toISOString();
   const events: WorldEvent[] = [];
@@ -347,7 +369,7 @@ function tag(xml: string, name: string): string {
 }
 
 async function loadGdacs(): Promise<WorldEvent[]> {
-  const xml = await readText("https://www.gdacs.org/xml/rss.xml", 10_000);
+  const xml = await readText("https://www.gdacs.org/xml/rss.xml", 8_000);
   const fetchedAt = new Date().toISOString();
   const allowed: Record<string, string> = {
     TC: "Tropical cyclone",
@@ -409,6 +431,7 @@ type NwsFeature = {
     sent?: string;
     expires?: string;
     areaDesc?: string;
+    affectedZones?: string[];
   };
 };
 
@@ -445,20 +468,44 @@ function representativePoint(geometry: NwsFeature["geometry"]): { latitude: numb
   return { latitude: lat / count, longitude: lng / count };
 }
 
+async function alertPoint(
+  feature: NwsFeature,
+): Promise<{ latitude: number; longitude: number; precision: "source-point" | "representative-area" } | null> {
+  const direct = representativePoint(feature.geometry);
+  if (direct) {
+    return {
+      ...direct,
+      precision: feature.geometry?.type === "Point" ? "source-point" : "representative-area",
+    };
+  }
+  const zone = feature.properties?.affectedZones?.find((url) => url.startsWith("https://api.weather.gov/"));
+  if (!zone) return null;
+  if (!zonePointCache.has(zone)) {
+    try {
+      const body = await readJson<{ geometry?: NwsFeature["geometry"] }>(zone, 8_000, NWS_HEADERS);
+      zonePointCache.set(zone, representativePoint(body.geometry ?? null));
+    } catch {
+      zonePointCache.set(zone, null);
+    }
+  }
+  const point = zonePointCache.get(zone);
+  return point ? { ...point, precision: "representative-area" } : null;
+}
+
 async function loadNws(): Promise<WorldEvent[]> {
   const payload = await readJson<{ features?: NwsFeature[] }>(
     "https://api.weather.gov/alerts/active?status=actual&message_type=alert&severity=Extreme,Severe",
-    10_000,
-    { Accept: "application/geo+json", "User-Agent": "WorldWatch public events (contact: sinusujith@gmail.com)" },
+    12_000,
+    NWS_HEADERS,
   );
   const fetchedAt = new Date().toISOString();
+  const features = (payload.features ?? []).slice(0, 36);
+  const located = await mapLimit(features, 6, async (feature) => ({ feature, place: await alertPoint(feature) }));
   const events: WorldEvent[] = [];
-  for (const feature of payload.features ?? []) {
+  for (const { feature, place } of located) {
+    if (!place) continue;
     const props = feature.properties ?? {};
-    const point = representativePoint(feature.geometry);
-    if (!point) continue;
     const area = props.areaDesc || "United States";
-    const precision = feature.geometry?.type === "Point" ? "source-point" : "representative-area";
     const headline = props.headline || props.event || "NWS weather alert";
     events.push(
       baseEvent({
@@ -467,11 +514,11 @@ async function loadNws(): Promise<WorldEvent[]> {
         category: "weather",
         title: truncate(headline, 160),
         summary:
-          precision === "representative-area"
-            ? `NOAA/NWS issued this alert for ${area}. The map point is a representative centre of the alert area, not a precise impact location. Coverage is the United States.`
+          place.precision === "representative-area"
+            ? `NOAA/NWS issued this alert for ${area}. The map point is a representative centre of the alert zone, not a precise impact location. Coverage is the United States.`
             : `NOAA/NWS issued this alert for ${area}. Coverage is the United States.`,
         location: {
-          ...locationFromNamedPlace(area, point.latitude, point.longitude, precision),
+          ...locationFromNamedPlace(area, place.latitude, place.longitude, place.precision),
           countryCode: "US",
           countryName: "United States",
         },
@@ -483,9 +530,7 @@ async function loadNws(): Promise<WorldEvent[]> {
           ...(props.severity ? { nwsSeverity: props.severity } : {}),
           ...(props.event ? { nwsEvent: props.event } : {}),
         },
-        significance: props.severity
-          ? { label: `NWS severity: ${props.severity}`, sourceDefined: true }
-          : null,
+        significance: props.severity ? { label: `NWS severity: ${props.severity}`, sourceDefined: true } : null,
         verificationStatus: "officially-confirmed",
         source: {
           name: "NOAA / NWS",
@@ -495,7 +540,6 @@ async function loadNws(): Promise<WorldEvent[]> {
         tags: ["nws", "united-states"],
       }),
     );
-    if (events.length >= 40) break;
   }
   return events;
 }
@@ -601,7 +645,7 @@ const SOURCE_META: Record<
     category: "weather",
     attribution: "National Weather Service",
     homepage: "https://www.weather.gov/",
-    coverage: "Extreme and severe alerts in the United States, capped for readability",
+    coverage: "Extreme and severe US alerts. The point is the centre of the NWS zone when the alert has no polygon.",
   },
   news: {
     name: "Public news wires",

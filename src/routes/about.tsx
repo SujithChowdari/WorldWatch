@@ -1,13 +1,13 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { Footer, Shell } from "@/components/worldwatch/shell";
 
 export const Route = createFileRoute("/about")({
   head: () => ({
     meta: [
-      { title: "About — WorldWatch" },
+      { title: "About — Watch The World" },
       {
         name: "description",
-        content: "WorldWatch is a public way to read global events without an account or a specialist toolkit.",
+        content: "Watch The World is a public site that aggregates earthquakes, satellite hotspots, weather alerts and headlines.",
       },
     ],
   }),
@@ -19,19 +19,28 @@ function AboutPage() {
     <Shell>
       <main className="mx-auto max-w-2xl px-4 py-10">
         <p className="text-sm text-accent">About</p>
-        <h1 className="mt-2 text-4xl">Global events. Clear explanations.</h1>
+        <h1 className="mt-2 text-4xl">A public window on public events.</h1>
         <div className="mt-6 space-y-4 text-base leading-relaxed text-fg">
           <p>
-            WorldWatch is a public map and briefing for significant events: earthquakes, satellite fire detections, severe weather and environmental alerts, and headlines from named newsrooms.
+            Watch The World is a free public website. It aggregates earthquakes, satellite hotspots, severe weather and headlines that agencies and newsrooms already publish, then puts them on one globe.
           </p>
           <p>
-            It borrows the public-feed idea from the OSIRIS intelligence platform — USGS, NASA FIRMS, NASA EONET, GDACS, NOAA and open news wires — and leaves the rest behind. There is no camera network, no flight tracking, no scanning, and no personal surveillance.
+            The public-feed idea is adapted from{" "}
+            <a href="https://github.com/simplifaisoul/osiris" className="text-accent" target="_blank" rel="noreferrer">
+              OSIRIS
+            </a>
+            . Watch The World does not carry over that platform’s cameras, scanners or other sensitive tools.
           </p>
           <p>
-            Every record keeps the link it came from. An explanation, when you ask for one, is written only from that record. If a feed fails, the others stay up, and the page says which source did not answer.
+            Every record keeps the link it came from. An explanation, when you ask for one, is written only from that record. If a feed fails, the others stay up.
           </p>
           <p className="text-muted">
-            Magnitude is not damage. A hotspot is not a confirmed fire. A headline is not a verified fact. Country names come from the source’s own label, never from a guess about a nearby border.
+            Magnitude is not damage. A hotspot is not a confirmed fire. A headline is not a verified fact.
+          </p>
+          <p>
+            <Link to="/sources" className="text-accent">
+              Sources and credits
+            </Link>
           </p>
         </div>
       </main>

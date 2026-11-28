@@ -8,7 +8,7 @@ export const Route = createFileRoute("/events/$eventId")({
   loader: ({ params }) => getEvent({ data: { id: params.eventId } }),
   head: ({ loaderData }) => ({
     meta: [
-      { title: loaderData?.event ? `${loaderData.event.title} — WorldWatch` : "Event — WorldWatch" },
+      { title: loaderData?.event ? `${loaderData.event.title} — Watch The World` : "Event — Watch The World" },
       {
         name: "description",
         content: loaderData?.event?.summary ?? "Public event record with its original source.",
@@ -80,7 +80,7 @@ function EventPage() {
           </section>
         ) : null}
         {event.significance ? (
-          <p className="mt-4 text-sm text-muted">Source-defined note: {event.significance.label}. This is not a WorldWatch severity score.</p>
+          <p className="mt-4 text-sm text-muted">Source-defined note: {event.significance.label}. This is not a Watch The World severity score.</p>
         ) : null}
         <div className="mt-6 flex flex-wrap gap-3">
           <a href={event.source.url} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center rounded-full bg-accent px-4 text-sm text-accent-ink">

@@ -105,7 +105,7 @@ function newsIcon(): ImageData {
 }
 
 function iconSize(selectedId: string): ExpressionSpecification {
-  return ["case", ["==", ["get", "id"], selectedId], 1.45, 1.15];
+  return ["case", ["==", ["get", "id"], selectedId], 1.15, 0.88];
 }
 
 function popupNode(event: MapEvent): HTMLElement {

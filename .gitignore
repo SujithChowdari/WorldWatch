@@ -1,0 +1,14 @@
+node_modules/
+.output/
+.vercel/
+dist/
+.nitro/
+*.log
+screenshots/
+artifacts/
+.grok/
+.env
+.env.*
+!.env.example
+coverage/
+.DS_Store

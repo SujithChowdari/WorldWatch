@@ -1,5 +1,5 @@
 import { Link, useRouterState } from "@tanstack/react-router";
-import { Globe2, Library, List, Newspaper, ScrollText } from "lucide-react";
+import { Coffee, Globe2, Library, List, Newspaper, ScrollText } from "lucide-react";
 import type { ReactNode } from "react";
 
 const NAV = [
@@ -90,6 +90,16 @@ export function Shell({ children, events }: { children: ReactNode; events?: Reac
           })}
         </ul>
       </nav>
+      <a
+        href="https://buymeacoffee.com/sujithchowdari"
+        target="_blank"
+        rel="noreferrer"
+        className="coffee-fab"
+        aria-label="Donate a coffee so this can be maintained for free for all"
+      >
+        <Coffee className="size-6" aria-hidden="true" />
+        <span className="coffee-tip">Donate a coffee so this can be maintained for free for all</span>
+      </a>
     </div>
   );
 }

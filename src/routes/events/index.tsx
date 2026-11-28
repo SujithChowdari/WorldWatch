@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Explorer } from "@/components/worldwatch/explorer";
 import { getBriefing, getSnapshot } from "@/lib/worldwatch/events.functions";
+import { pageMeta } from "@/lib/worldwatch/seo";
 
 export const Route = createFileRoute("/events/")({
   validateSearch: (search: Record<string, unknown>) => ({
@@ -10,15 +11,13 @@ export const Route = createFileRoute("/events/")({
     const [snapshot, briefing] = await Promise.all([getSnapshot(), getBriefing()]);
     return { snapshot, briefing };
   },
-  head: () => ({
-    meta: [
-      { title: "Events — Watch The World" },
-      {
-        name: "description",
-        content: "Recent public events on the globe, with source, time and place.",
-      },
-    ],
-  }),
+  head: () =>
+    pageMeta({
+      title: "Live earthquakes, hotspots and storms — Watch The World",
+      description:
+        "Watch earthquakes, NASA satellite hotspots and severe storms on one public globe. Each event keeps the time, place and source it came from.",
+      path: "/events",
+    }),
   component: EventsPage,
 });
 

@@ -1,20 +1,18 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Footer, Shell } from "@/components/worldwatch/shell";
 import { getBriefing } from "@/lib/worldwatch/events.functions";
+import { pageMeta } from "@/lib/worldwatch/seo";
 import type { BriefingItem } from "@/lib/worldwatch/types";
 
 export const Route = createFileRoute("/briefing/today")({
   loader: () => getBriefing(),
-  head: () => ({
-    meta: [
-      { title: "Today’s briefing — Watch The World" },
-      {
-        name: "description",
-        content:
-          "A short public briefing built only from the feeds that answered in the past day. Not a complete picture.",
-      },
-    ],
-  }),
+  head: () =>
+    pageMeta({
+      title: "Today’s briefing — Watch The World",
+      description:
+        "A short public briefing of earthquakes, environmental alerts and headlines from the feeds that answered in the past day.",
+      path: "/briefing/today",
+    }),
   component: BriefingPage,
 });
 

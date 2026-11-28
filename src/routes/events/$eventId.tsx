@@ -3,18 +3,19 @@ import { ExplainButton } from "@/components/worldwatch/explain";
 import { Footer, Shell } from "@/components/worldwatch/shell";
 import { getEvent } from "@/lib/worldwatch/events.functions";
 import { absoluteTime, CATEGORY_LABEL, placeLabel, verificationLabel } from "@/lib/worldwatch/format";
+import { pageMeta } from "@/lib/worldwatch/seo";
 
 export const Route = createFileRoute("/events/$eventId")({
   loader: ({ params }) => getEvent({ data: { id: params.eventId } }),
-  head: ({ loaderData }) => ({
-    meta: [
-      { title: loaderData?.event ? `${loaderData.event.title} — Watch The World` : "Event — Watch The World" },
-      {
-        name: "description",
-        content: loaderData?.event?.summary ?? "Public event record with its original source.",
-      },
-    ],
-  }),
+  head: ({ loaderData, params }) => {
+    const event = loaderData?.event;
+    const description = (event?.summary ?? "Public event record with its original source.").slice(0, 180);
+    return pageMeta({
+      title: event ? `${event.title} — Watch The World` : "Event — Watch The World",
+      description,
+      path: `/events/${encodeURIComponent(params.eventId)}`,
+    });
+  },
   component: EventPage,
 });
 

@@ -9,23 +9,104 @@ type MapEvent = Pick<
   "id" | "category" | "title" | "summary" | "location" | "measurements" | "occurredAt" | "publishedAt" | "source"
 >;
 
-function radiusPaint(selectedId: string): ExpressionSpecification {
-  return [
-    "case",
-    ["==", ["get", "id"], selectedId],
-    9,
-    ["==", ["get", "category"], "earthquake"],
-    ["interpolate", ["linear"], ["coalesce", ["get", "mag"], 4.5], 4, 4, 6.5, 8, 8, 12],
-    5,
-  ];
+function markerIcon(draw: (ctx: CanvasRenderingContext2D) => void): ImageData {
+  const canvas = document.createElement("canvas");
+  canvas.width = 64;
+  canvas.height = 64;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) throw new Error("Could not draw a map icon");
+  draw(ctx);
+  return ctx.getImageData(0, 0, 64, 64);
 }
 
-const COLOR: Record<WorldEvent["category"], string> = {
-  earthquake: "--color-quake",
-  wildfire: "--color-fire",
-  weather: "--color-weather",
-  news: "--color-news",
-};
+function quakeIcon(): ImageData {
+  return markerIcon((ctx) => {
+    ctx.beginPath();
+    ctx.moveTo(32, 4);
+    ctx.lineTo(62, 58);
+    ctx.lineTo(2, 58);
+    ctx.closePath();
+    ctx.fillStyle = "#ff2d4a";
+    ctx.fill();
+    ctx.lineWidth = 4;
+    ctx.lineJoin = "round";
+    ctx.strokeStyle = "#3a0612";
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(32, 18);
+    ctx.lineTo(24, 32);
+    ctx.lineTo(34, 34);
+    ctx.lineTo(26, 50);
+    ctx.strokeStyle = "#fff";
+    ctx.lineWidth = 3.5;
+    ctx.stroke();
+  });
+}
+
+function hotspotIcon(): ImageData {
+  return markerIcon((ctx) => {
+    ctx.beginPath();
+    ctx.moveTo(32, 2);
+    ctx.bezierCurveTo(62, 24, 56, 48, 32, 62);
+    ctx.bezierCurveTo(8, 48, 2, 24, 32, 2);
+    ctx.fillStyle = "#ff8a00";
+    ctx.fill();
+    ctx.lineWidth = 4;
+    ctx.strokeStyle = "#4a2200";
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(32, 22);
+    ctx.bezierCurveTo(46, 36, 42, 50, 32, 56);
+    ctx.bezierCurveTo(22, 50, 18, 36, 32, 22);
+    ctx.fillStyle = "#ffe08a";
+    ctx.fill();
+  });
+}
+
+function stormIcon(): ImageData {
+  return markerIcon((ctx) => {
+    ctx.fillStyle = "#2f78ff";
+    ctx.beginPath();
+    ctx.arc(22, 28, 12, Math.PI, 0);
+    ctx.arc(36, 24, 14, Math.PI, 0);
+    ctx.arc(48, 32, 8, Math.PI * 1.1, 0.2);
+    ctx.lineTo(54, 42);
+    ctx.lineTo(12, 42);
+    ctx.closePath();
+    ctx.fill();
+    ctx.strokeStyle = "#d7ecff";
+    ctx.lineWidth = 3;
+    ctx.lineCap = "round";
+    ctx.beginPath();
+    ctx.moveTo(20, 48);
+    ctx.lineTo(16, 58);
+    ctx.moveTo(32, 48);
+    ctx.lineTo(28, 58);
+    ctx.moveTo(44, 48);
+    ctx.lineTo(40, 58);
+    ctx.stroke();
+  });
+}
+
+function newsIcon(): ImageData {
+  return markerIcon((ctx) => {
+    ctx.beginPath();
+    ctx.roundRect(8, 8, 32, 32, 8);
+    ctx.fillStyle = "#7dcea0";
+    ctx.fill();
+    ctx.lineWidth = 3;
+    ctx.strokeStyle = "#123024";
+    ctx.stroke();
+    ctx.fillStyle = "#f4fff8";
+    ctx.fillRect(16, 16, 16, 3);
+    ctx.fillRect(16, 23, 16, 3);
+    ctx.fillRect(16, 30, 10, 3);
+  });
+}
+
+function iconSize(selectedId: string): ExpressionSpecification {
+  return ["case", ["==", ["get", "id"], selectedId], 1.45, 1.15];
+}
 
 function popupNode(event: MapEvent): HTMLElement {
   const root = document.createElement("div");
@@ -184,64 +265,40 @@ export function EventMap({
         map.addSource("events", {
           type: "geojson",
           data: points(events),
-          cluster: true,
-          clusterRadius: 46,
-          clusterMaxZoom: 6,
         });
-        map.addLayer({
-          id: "clusters",
-          type: "circle",
-          source: "events",
-          filter: ["has", "point_count"],
-          paint: {
-            "circle-color": color("--color-surface-2", "#173044"),
-            "circle-stroke-color": color("--color-accent", "#2ad4c3"),
-            "circle-stroke-width": 1.5,
-            "circle-radius": ["step", ["get", "point_count"], 16, 20, 20, 80, 26],
-          },
-        });
-        map.addLayer({
-          id: "cluster-count",
-          type: "symbol",
-          source: "events",
-          filter: ["has", "point_count"],
-          layout: {
-            "text-field": ["get", "point_count_abbreviated"],
-            "text-size": 12,
-          },
-          paint: { "text-color": color("--color-fg", "#e7edf6") },
-        });
+        map.addImage("icon-quake", quakeIcon(), { pixelRatio: 2 });
+        map.addImage("icon-hotspot", hotspotIcon(), { pixelRatio: 2 });
+        map.addImage("icon-storm", stormIcon(), { pixelRatio: 2 });
+        map.addImage("icon-news", newsIcon(), { pixelRatio: 2 });
         map.addLayer({
           id: "event-hit",
           type: "circle",
           source: "events",
-          filter: ["!", ["has", "point_count"]],
           paint: {
-            "circle-radius": 16,
+            "circle-radius": 14,
             "circle-color": "#000000",
             "circle-opacity": 0,
           },
         });
         map.addLayer({
-          id: "event-points",
-          type: "circle",
+          id: "event-symbols",
+          type: "symbol",
           source: "events",
-          filter: ["!", ["has", "point_count"]],
-          paint: {
-            "circle-color": [
+          layout: {
+            "icon-image": [
               "match",
               ["get", "category"],
               "earthquake",
-              color(COLOR.earthquake, "#ff6a3d"),
+              "icon-quake",
               "wildfire",
-              color(COLOR.wildfire, "#ffc14d"),
+              "icon-hotspot",
               "weather",
-              color(COLOR.weather, "#49c2ff"),
-              color(COLOR.news, "#7dcea0"),
+              "icon-storm",
+              "icon-news",
             ],
-            "circle-radius": radiusPaint(selectedId ?? ""),
-            "circle-stroke-width": ["case", ["==", ["get", "id"], selectedId ?? ""], 2, 0],
-            "circle-stroke-color": color("--color-fg", "#e7edf6"),
+            "icon-size": iconSize(selectedId ?? ""),
+            "icon-allow-overlap": true,
+            "icon-ignore-placement": true,
           },
         });
         let openedAt = 0;
@@ -261,15 +318,6 @@ export function EventMap({
             .addTo(map);
           openedAt = performance.now();
         };
-        map.on("click", "clusters", async (event) => {
-          const feature = event.features?.[0];
-          const source = map?.getSource("events") as GeoJSONSource | undefined;
-          if (!feature || !source || source.type !== "geojson") return;
-          const clusterId = feature.properties?.cluster_id;
-          const coordinates = (feature.geometry as { type: "Point"; coordinates: [number, number] }).coordinates;
-          const zoom = await source.getClusterExpansionZoom(clusterId);
-          map?.easeTo({ center: coordinates, zoom });
-        });
         const selectPoint = (event: { features?: { properties?: { id?: unknown } }[] }) => {
           const id = event.features?.[0]?.properties?.id;
           if (typeof id !== "string" || !map) return;
@@ -281,10 +329,10 @@ export function EventMap({
           }
         };
         map.on("click", "event-hit", selectPoint);
-        map.on("click", "event-points", selectPoint);
+        map.on("click", "event-symbols", selectPoint);
         map.on("click", (event) => {
           if (performance.now() - openedAt < 250) return;
-          const hits = map?.queryRenderedFeatures(event.point, { layers: ["event-hit", "event-points", "clusters"] });
+          const hits = map?.queryRenderedFeatures(event.point, { layers: ["event-hit", "event-symbols"] });
           if (!hits?.length) {
             popupRef.current?.remove();
             popupFor.current = null;
@@ -294,12 +342,6 @@ export function EventMap({
           if (map) map.getCanvas().style.cursor = "pointer";
         });
         map.on("mouseleave", "event-hit", () => {
-          if (map) map.getCanvas().style.cursor = "";
-        });
-        map.on("mouseenter", "clusters", () => {
-          if (map) map.getCanvas().style.cursor = "pointer";
-        });
-        map.on("mouseleave", "clusters", () => {
           if (map) map.getCanvas().style.cursor = "";
         });
       });
@@ -332,14 +374,8 @@ export function EventMap({
       const source = current.getSource("events");
       if (!source || source.type !== "geojson") return;
       (source as GeoJSONSource).setData(points(events));
-      if (current.getLayer("event-points")) {
-        current.setPaintProperty("event-points", "circle-radius", radiusPaint(selectedId ?? ""));
-        current.setPaintProperty("event-points", "circle-stroke-width", [
-          "case",
-          ["==", ["get", "id"], selectedId ?? ""],
-          2,
-          0,
-        ]);
+      if (current.getLayer("event-symbols")) {
+        current.setLayoutProperty("event-symbols", "icon-size", iconSize(selectedId ?? ""));
       }
       const selected = events.find((event) => event.id === selectedId);
       if (selected?.location.latitude !== undefined && selected.location.longitude !== undefined) {
@@ -381,8 +417,28 @@ export function EventMap({
         Explore live global events, understand developments and discover the stories shaping our world.
       </p>
       <p className="pointer-events-none absolute bottom-2 left-2 max-w-xs rounded-lg bg-bg/80 px-2 py-1 text-xs text-muted">
-        Drag to turn the globe. News has no map point. Hotspots are satellite detections, not confirmed fires.
+        Drag to turn the globe. A flame is a satellite hotspot, not a confirmed fire.
       </p>
+      <ul className="pointer-events-none absolute bottom-16 right-2 flex gap-2 rounded-lg bg-bg/80 px-2 py-1 text-[11px] text-fg">
+        <li className="flex items-center gap-1">
+          <svg viewBox="0 0 12 12" className="size-3.5" aria-hidden="true">
+            <path d="M6 1 L11 11 H1 Z" fill="#ff2d4a" />
+          </svg>
+          Quake
+        </li>
+        <li className="flex items-center gap-1">
+          <svg viewBox="0 0 12 14" className="size-3.5" aria-hidden="true">
+            <path d="M6 0 C11 4 10 9 6 13 C2 9 1 4 6 0 Z" fill="#ff8a00" />
+          </svg>
+          Hotspot
+        </li>
+        <li className="flex items-center gap-1">
+          <svg viewBox="0 0 14 12" className="size-3.5" aria-hidden="true">
+            <path d="M3 7 a3 3 0 0 1 2-4 a4 4 0 0 1 7 2 a2 2 0 0 1 0 4 H3 Z" fill="#2f78ff" />
+          </svg>
+          Storm
+        </li>
+      </ul>
     </div>
   );
 }

@@ -45,7 +45,7 @@ export function Explorer({
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [resetSignal, setResetSignal] = useState(0);
 
-  const filtered = useMemo(
+  const list = useMemo(
     () =>
       applyQuery(snapshot.events, {
         category,
@@ -56,9 +56,19 @@ export function Explorer({
       }),
     [snapshot.events, category, window, search, initialCountry],
   );
+  const mapped = useMemo(
+    () =>
+      applyQuery(snapshot.events, {
+        category,
+        window,
+        search,
+        country: initialCountry || undefined,
+        limit: 1000,
+      }).filter((event) => event.location.latitude !== undefined && event.location.longitude !== undefined),
+    [snapshot.events, category, window, search, initialCountry],
+  );
 
-  const mapped = filtered.filter((event) => event.location.latitude !== undefined);
-  const selected = filtered.find((event) => event.id === selectedId) ?? null;
+  const selected = mapped.find((event) => event.id === selectedId) ?? list.find((event) => event.id === selectedId) ?? null;
   const quiet = snapshot.sources.filter((source) => !source.ok && !source.stale);
   const counts = countCategories(snapshot.events);
 
@@ -68,7 +78,7 @@ export function Explorer({
         <Tools
           snapshot={snapshot}
           briefing={briefing}
-          filtered={filtered}
+          filtered={list}
           mappedCount={mapped.length}
           counts={counts}
           category={category}

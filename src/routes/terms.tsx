@@ -1,13 +1,15 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Footer, Shell } from "@/components/worldwatch/shell";
+import { pageMeta } from "@/lib/worldwatch/seo";
 
 export const Route = createFileRoute("/terms")({
-  head: () => ({
-    meta: [
-      { title: "Terms — Watch The World" },
-      { name: "description", content: "Watch The World is an information display, not an emergency service or an official warning authority." },
-    ],
-  }),
+  head: () =>
+    pageMeta({
+      title: "Terms — Watch The World",
+      description:
+        "Watch The World shows public information from third parties. It is not an official alert system and it does not give emergency advice.",
+      path: "/terms",
+    }),
   component: TermsPage,
 });
 

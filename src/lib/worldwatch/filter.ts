@@ -71,7 +71,7 @@ export function matchesQuery(event: WorldEvent, query: EventQuery, now = Date.no
 
 export function applyQuery(events: WorldEvent[], query: EventQuery, now = Date.now()): WorldEvent[] {
   const filtered = events.filter((event) => matchesQuery(event, query, now));
-  const limit = Math.min(Math.max(query.limit ?? 60, 1), 100);
+  const limit = Math.min(Math.max(query.limit ?? 60, 1), 1000);
   const offset = Math.max(query.offset ?? 0, 0);
   return filtered.slice(offset, offset + limit);
 }

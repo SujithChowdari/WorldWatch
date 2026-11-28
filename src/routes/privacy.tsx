@@ -1,13 +1,14 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Footer, Shell } from "@/components/worldwatch/shell";
+import { pageMeta } from "@/lib/worldwatch/seo";
 
 export const Route = createFileRoute("/privacy")({
-  head: () => ({
-    meta: [
-      { title: "Privacy — Watch The World" },
-      { name: "description", content: "Watch The World does not require an account. Event explanations are optional and not tied to a profile." },
-    ],
-  }),
+  head: () =>
+    pageMeta({
+      title: "Privacy — Watch The World",
+      description: "Watch The World does not require an account. Event explanations are optional and are not tied to a profile.",
+      path: "/privacy",
+    }),
   component: PrivacyPage,
 });
 

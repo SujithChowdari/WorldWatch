@@ -2,6 +2,7 @@ import { createFileRoute, notFound } from "@tanstack/react-router";
 import { Explorer } from "@/components/worldwatch/explorer";
 import { getSnapshot } from "@/lib/worldwatch/events.functions";
 import { CATEGORY_LABEL } from "@/lib/worldwatch/format";
+import { pageMeta } from "@/lib/worldwatch/seo";
 import type { EventCategory } from "@/lib/worldwatch/types";
 
 const SLUGS: Record<string, EventCategory> = {
@@ -13,22 +14,27 @@ const SLUGS: Record<string, EventCategory> = {
   news: "news",
 };
 
+const COPY: Record<EventCategory, string> = {
+  earthquake: "Live earthquakes of magnitude 4.5 and above from the USGS, shown on a public world globe.",
+  wildfire: "NASA FIRMS satellite hotspots from the latest global scene. A hotspot is a detection, not a confirmed wildfire.",
+  weather: "Severe weather alerts from the U.S. National Weather Service, with open environmental alerts when those feeds answer.",
+  news: "Headlines from BBC, The Guardian, Al Jazeera, CNA and Africanews. No coordinates are guessed from a story.",
+};
+
 export const Route = createFileRoute("/category/$category")({
   loader: async ({ params }) => {
     const category = SLUGS[params.category];
     if (!category) throw notFound();
     return { category, snapshot: await getSnapshot() };
   },
-  head: ({ loaderData }) => ({
-    meta: [
-      {
-        title: loaderData
-          ? `${CATEGORY_LABEL[loaderData.category]} — Watch The World`
-          : "Category — Watch The World",
-      },
-      { name: "description", content: "Events from one public category, with the same source limits as the map." },
-    ],
-  }),
+  head: ({ loaderData, params }) =>
+    pageMeta({
+      title: loaderData
+        ? `${CATEGORY_LABEL[loaderData.category]} events — Watch The World`
+        : "Category — Watch The World",
+      description: loaderData ? COPY[loaderData.category] : "Public events from one category.",
+      path: `/category/${params.category}`,
+    }),
   component: CategoryPage,
 });
 

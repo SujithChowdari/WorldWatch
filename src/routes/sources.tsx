@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Footer, Shell } from "@/components/worldwatch/shell";
+import { pageMeta } from "@/lib/worldwatch/seo";
 
 const SOURCES: { name: string; url: string; kind: string; note: string }[] = [
   {
@@ -71,15 +72,13 @@ const SOURCES: { name: string; url: string; kind: string; note: string }[] = [
 ];
 
 export const Route = createFileRoute("/sources")({
-  head: () => ({
-    meta: [
-      { title: "Sources & credits — Watch The World" },
-      {
-        name: "description",
-        content: "Watch The World is a public site. It aggregates data that agencies and newsrooms already publish.",
-      },
-    ],
-  }),
+  head: () =>
+    pageMeta({
+      title: "Public data sources and credits — Watch The World",
+      description:
+        "Watch The World reads USGS, NASA FIRMS, NASA EONET, GDACS, NOAA and public news wires. See every source, what it is allowed to claim, and the credit to OSIRIS.",
+      path: "/sources",
+    }),
   component: SourcesPage,
 });
 

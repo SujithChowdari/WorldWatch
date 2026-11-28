@@ -4,6 +4,7 @@ import { Footer, Shell } from "@/components/worldwatch/shell";
 import { countryByCode } from "@/lib/worldwatch/countries";
 import { getSnapshot } from "@/lib/worldwatch/events.functions";
 import { applyQuery } from "@/lib/worldwatch/filter";
+import { pageMeta } from "@/lib/worldwatch/seo";
 
 export const Route = createFileRoute("/country/$countryCode")({
   loader: async ({ params }) => {
@@ -11,17 +12,16 @@ export const Route = createFileRoute("/country/$countryCode")({
     const snapshot = await getSnapshot();
     return { country, snapshot, code: params.countryCode.toUpperCase() };
   },
-  head: ({ loaderData }) => ({
-    meta: [
-      {
-        title: loaderData?.country ? `${loaderData.country.name} — Watch The World` : "Country — Watch The World",
-      },
-      {
-        name: "description",
-        content: "Events whose source label names this country. Coordinates alone are not used.",
-      },
-    ],
-  }),
+  head: ({ loaderData, params }) =>
+    pageMeta({
+      title: loaderData?.country
+        ? `${loaderData.country.name} events — Watch The World`
+        : "Country events — Watch The World",
+      description: loaderData?.country
+        ? `Earthquakes, hotspots and alerts whose source label names ${loaderData.country.name}. Coordinates alone are not treated as a country.`
+        : "Events whose source label names this country. Coordinates alone are not used.",
+      path: `/country/${params.countryCode.toLowerCase()}`,
+    }),
   component: CountryPage,
 });
 

@@ -64,7 +64,7 @@ export function Explorer({
 
   return (
     <Shell
-      tools={
+      events={
         <Tools
           snapshot={snapshot}
           briefing={briefing}
@@ -87,14 +87,6 @@ export function Explorer({
     >
       <div className="view-stage relative min-h-0">
         <EventMap events={mapped} selectedId={selectedId} onSelect={setSelectedId} resetSignal={resetSignal} />
-        <div className="pointer-events-none absolute left-3 top-3 hidden max-w-md lg:block">
-          <div className="pointer-events-auto rounded-2xl bg-bg/80 px-4 py-3 backdrop-blur-md">
-            <p className="font-display text-2xl leading-tight text-fg">What’s happening around the world?</p>
-            <p className="mt-1 text-sm text-muted">
-              Explore live global events, understand developments and discover the stories shaping our world.
-            </p>
-          </div>
-        </div>
       </div>
     </Shell>
   );
@@ -136,11 +128,11 @@ function Tools({
   onReset: () => void;
 }) {
   return (
-    <div className="flex flex-col">
-      <div className="space-y-4 border-b border-line px-4 py-4">
-        <div className="lg:hidden">
-          <p className="font-display text-xl leading-tight">What’s happening around the world?</p>
-          <p className="mt-1 text-sm text-muted">Live public events, with the source attached.</p>
+    <div className="flex flex-col lg:h-full lg:min-h-0 lg:flex-1">
+      <div className="shrink-0 space-y-4 border-b border-line px-4 py-4">
+        <div>
+          <h1 className="font-display text-2xl leading-tight">Events</h1>
+          <p className="mt-1 text-sm text-muted">The globe and the list are the same events. News without a point stays in the list.</p>
         </div>
         <p className="text-xs tabular-nums text-muted">
           {counts.earthquake} quakes · {counts.wildfire} hotspots · {counts.weather} storms · {counts.news} headlines
@@ -190,7 +182,7 @@ function Tools({
           </p>
         ) : null}
       </div>
-      <div className="space-y-3 p-4">
+      <div className="events-scroll space-y-3 p-4 pb-24 lg:pb-4">
         {selected ? <SelectedDetail event={selected} onClose={() => setSelectedId(null)} /> : null}
         {filtered.length === 0 ? (
           <p className="rounded-2xl border border-line bg-bg p-4 text-sm text-muted">

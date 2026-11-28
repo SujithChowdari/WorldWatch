@@ -131,7 +131,7 @@ export function EventMap({
       const color = (token: string, fallback: string) => styles.getPropertyValue(token).trim() || fallback;
       map = new maplibregl.Map({
         container: holder.current,
-        style: "https://tiles.openfreemap.org/styles/dark",
+        style: "https://tiles.openfreemap.org/styles/liberty",
         center: [20, 12],
         zoom: 0.2,
         attributionControl: {},
@@ -152,7 +152,7 @@ export function EventMap({
         const size = Math.min(canvas.clientWidth, canvas.clientHeight);
         if (size < 240) return;
         fitted = true;
-        const zoom = Math.log2((size * 0.86) / 512);
+        const zoom = Math.log2((size * 0.92 * Math.PI) / 512);
         const center: [number, number] = [12, 8];
         fitRef.current = { center, zoom };
         map.jumpTo({ center, zoom, pitch: 0, bearing: 0 });
@@ -164,11 +164,13 @@ export function EventMap({
       map.on("style.load", () => {
         if (!map) return;
         map.setProjection({ type: "globe" });
+        if (map.getLayer("background")) map.setPaintProperty("background", "background-color", "#d7e6c4");
+        if (map.getLayer("water")) map.setPaintProperty("water", "fill-color", "#2f86d4");
         map.setSky({
           "sky-color": color("--color-bg", "#071018"),
-          "horizon-color": color("--color-accent", "#2ad4c3"),
-          "sky-horizon-blend": 0.4,
-          "atmosphere-blend": ["interpolate", ["linear"], ["zoom"], 0, 0.85, 4, 0.55, 7, 0],
+          "horizon-color": "#8fd4ff",
+          "sky-horizon-blend": 0.65,
+          "atmosphere-blend": ["interpolate", ["linear"], ["zoom"], 0, 1, 4, 0.75, 8, 0],
         });
       });
       map.on("load", () => {
@@ -369,6 +371,9 @@ export function EventMap({
   return (
     <div className="relative h-full min-h-72 w-full bg-bg" role="region" aria-label="Global event globe">
       <div ref={holder} className="h-full w-full" />
+      <p className="pointer-events-none absolute right-14 top-3 z-10 max-w-56 rounded-xl bg-bg/80 px-3 py-2 text-right text-xs leading-snug text-fg backdrop-blur-md">
+        Explore live global events, understand developments and discover the stories shaping our world.
+      </p>
       <p className="pointer-events-none absolute bottom-2 left-2 max-w-xs rounded-lg bg-bg/80 px-2 py-1 text-xs text-muted">
         Drag to turn the globe. News has no map point. Hotspots are satellite detections, not confirmed fires.
       </p>

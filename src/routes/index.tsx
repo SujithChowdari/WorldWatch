@@ -1,26 +1,7 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { Explorer } from "@/components/worldwatch/explorer";
-import { getBriefing, getSnapshot } from "@/lib/worldwatch/events.functions";
+import { createFileRoute, redirect } from "@tanstack/react-router";
 
 export const Route = createFileRoute("/")({
-  loader: async () => {
-    const [snapshot, briefing] = await Promise.all([getSnapshot(), getBriefing()]);
-    return { snapshot, briefing };
+  beforeLoad: () => {
+    throw redirect({ to: "/events", search: { q: "" } });
   },
-  head: () => ({
-    meta: [
-      { title: "Watch The World" },
-      {
-        name: "description",
-        content:
-          "Explore live earthquakes, satellite hotspots, severe weather and attributed headlines on a public world map.",
-      },
-    ],
-  }),
-  component: Home,
 });
-
-function Home() {
-  const { snapshot, briefing } = Route.useLoaderData();
-  return <Explorer snapshot={snapshot} briefing={briefing} />;
-}

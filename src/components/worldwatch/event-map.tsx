@@ -281,10 +281,11 @@ export function EventMap({
       const root = map.getContainer();
       root.addEventListener("click", (event) => {
         const target = event.target;
-        if (!(target instanceof Element) || !target.closest(".maplibregl-ctrl-attrib-button")) return;
+        if (!(target instanceof Element)) return;
+        const credit = target.closest(".maplibregl-ctrl-attrib");
+        if (!credit || target.closest("a")) return;
         event.preventDefault();
-        event.stopPropagation();
-        root.parentElement?.classList.toggle("ww-credit-open");
+        root.closest(".map-frame")?.classList.toggle("ww-credit-open");
       });
       let fitted = false;
       let fitting = false;

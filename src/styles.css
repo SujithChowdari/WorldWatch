@@ -312,7 +312,13 @@ html.map-locked body {
 }
 
 .map-frame .maplibregl-ctrl-bottom-right {
-  z-index: 20;
+  z-index: 30;
+  pointer-events: auto;
+}
+
+.map-frame .maplibregl-ctrl-attrib {
+  pointer-events: auto;
+  cursor: pointer;
 }
 
 .map-frame:not(.ww-credit-open) .maplibregl-ctrl-attrib {
@@ -331,19 +337,28 @@ html.map-locked body {
   display: none;
 }
 
+.map-frame.ww-credit-open .maplibregl-ctrl-bottom-right {
+  left: 0.5rem;
+  right: 0.5rem;
+}
+
 .map-frame.ww-credit-open .maplibregl-ctrl-attrib {
   width: auto;
-  max-width: min(20rem, calc(100% - 1rem));
+  max-width: 100%;
   height: auto;
   overflow: visible;
-  padding: 4px 8px;
+  padding: 6px 32px 6px 8px;
   background: #fff;
   color: #111;
   border-radius: 12px;
+  line-height: 1.35;
 }
 
 .map-frame.ww-credit-open .maplibregl-ctrl-attrib-inner {
   display: block !important;
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
 }
 
 .map-frame.ww-credit-open .maplibregl-ctrl-attrib a {

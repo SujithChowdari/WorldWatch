@@ -12,6 +12,9 @@ const SLUGS: Record<string, EventCategory> = {
   wildfire: "wildfire",
   weather: "weather",
   news: "news",
+  space: "space",
+  places: "place",
+  place: "place",
 };
 
 const COPY: Record<EventCategory, string> = {
@@ -19,6 +22,8 @@ const COPY: Record<EventCategory, string> = {
   wildfire: "NASA FIRMS satellite hotspots from the latest global scene. A hotspot is a detection, not a confirmed wildfire.",
   weather: "Severe weather alerts from the U.S. National Weather Service, with open environmental alerts when those feeds answer.",
   news: "Headlines from BBC, The Guardian, Al Jazeera, CNA and Africanews. No coordinates are guessed from a story.",
+  space: "Recent NOAA Space Weather Prediction Center alerts. They describe Earth as a whole and are not placed on the map.",
+  place: "Named areas in public reporting, plus well-known ports and sea passages. These are reference pins, not live tracking or a threat score.",
 };
 
 export const Route = createFileRoute("/category/$category")({

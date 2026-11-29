@@ -64,6 +64,18 @@ const SOURCES: { name: string; url: string; kind: string; note: string }[] = [
     note: "Headlines from the public Africanews feed.",
   },
   {
+    name: "NOAA Space Weather Prediction Center",
+    url: "https://www.swpc.noaa.gov/",
+    kind: "Space weather",
+    note: "Recent alerts and warnings. They describe conditions for Earth and are not given a point on the map.",
+  },
+  {
+    name: "Named areas, ports and passages",
+    url: "https://en.wikipedia.org/wiki/Strait",
+    kind: "Reference places",
+    note: "A short list kept by this site: widely reported areas, major ports and sea passages. A diamond is an area, not a battle. An anchor is a port, not a ship. A pinch mark is a strait, not a closure or a threat level.",
+  },
+  {
     name: "OpenFreeMap, OpenMapTiles and OpenStreetMap",
     url: "https://openfreemap.org/",
     kind: "Basemap",
@@ -76,7 +88,7 @@ export const Route = createFileRoute("/sources")({
     pageMeta({
       title: "Public data sources and credits — Watch The World",
       description:
-        "Watch The World reads USGS, NASA FIRMS, NASA EONET, GDACS, NOAA and public news wires. See every source, what it is allowed to claim, and the credit to OSIRIS.",
+        "Watch The World reads USGS, NASA FIRMS, NASA EONET, GDACS, NOAA weather and space weather, public news wires, and a short list of named places.",
       path: "/sources",
     }),
   component: SourcesPage,

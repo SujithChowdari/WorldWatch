@@ -28,7 +28,7 @@ export const Route = createFileRoute("/api/worldwatch/events")({
         const url = new URL(request.url);
         const categoryRaw = url.searchParams.get("category") ?? "all";
         const windowRaw = url.searchParams.get("window") ?? "all";
-        const categories = new Set(["earthquake", "wildfire", "weather", "news", "all"]);
+        const categories = new Set(["earthquake", "wildfire", "weather", "news", "space", "place", "all"]);
         const windows = new Set(["1h", "6h", "24h", "7d", "all"]);
         if (!categories.has(categoryRaw) || !windows.has(windowRaw)) {
           return Response.json({ data: [], meta: null, error: "Invalid query" }, { status: 400 });

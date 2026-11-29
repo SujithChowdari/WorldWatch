@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { useMemo, useState, type Dispatch, type SetStateAction } from "react";
-import { applyQuery, type TimeWindow } from "@/lib/worldwatch/filter";
+import { applyQuery, matchesQuery, type TimeWindow } from "@/lib/worldwatch/filter";
 import { whenLabel } from "@/lib/worldwatch/format";
 import type { DailyBriefing, EventCategory, WorldEvent, WorldSnapshot } from "@/lib/worldwatch/types";
 import { EventCard } from "./event-card";
@@ -21,6 +21,8 @@ const CATS: { id: EventCategory | "all"; label: string }[] = [
   { id: "wildfire", label: "Hotspots" },
   { id: "weather", label: "Storms" },
   { id: "news", label: "News" },
+  { id: "space", label: "Space" },
+  { id: "place", label: "Places" },
 ];
 
 export function Explorer({
@@ -44,17 +46,26 @@ export function Explorer({
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [resetSignal, setResetSignal] = useState(0);
 
-  const list = useMemo(
-    () =>
-      applyQuery(snapshot.events, {
-        category,
-        window,
-        search,
-        country: initialCountry || undefined,
-        limit: 80,
-      }),
-    [snapshot.events, category, window, search, initialCountry],
-  );
+  const list = useMemo(() => {
+    const queried = applyQuery(snapshot.events, {
+      category,
+      window,
+      search,
+      country: initialCountry || undefined,
+      limit: 80,
+    });
+    if (category !== "all") return queried;
+    const places = snapshot.events.filter(
+      (event) =>
+        event.tags.includes("reference") &&
+        matchesQuery(event, {
+          search: search || undefined,
+          country: initialCountry || undefined,
+          window: "all",
+        }),
+    );
+    return [...queried.filter((event) => !event.tags.includes("reference")), ...places];
+  }, [snapshot.events, category, window, search, initialCountry]);
   const mapped = useMemo(
     () =>
       applyQuery(snapshot.events, {
@@ -147,7 +158,7 @@ function Tools({
         </div>
         <p className="text-[11px] leading-snug tabular-nums text-muted">
           {counts.earthquake} quakes · {counts.wildfire} hotspots · {counts.weather} storms · {counts.news} headlines ·{" "}
-          {whenLabel(snapshot.generatedAt)}
+          {counts.space} space · {counts.place} places · {whenLabel(snapshot.generatedAt)}
         </p>
         <label className="block">
           <span className="sr-only">Search events</span>
@@ -231,7 +242,14 @@ function FilterButton({
 }
 
 function countCategories(events: WorldEvent[]): Record<EventCategory, number> {
-  const counts: Record<EventCategory, number> = { earthquake: 0, wildfire: 0, weather: 0, news: 0 };
+  const counts: Record<EventCategory, number> = {
+    earthquake: 0,
+    wildfire: 0,
+    weather: 0,
+    news: 0,
+    space: 0,
+    place: 0,
+  };
   for (const event of events) counts[event.category] += 1;
   return counts;
 }

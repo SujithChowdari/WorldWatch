@@ -129,6 +129,8 @@ export const CATEGORY_LABEL: Record<EventCategory, string> = {
   wildfire: "Wildfire hotspot",
   weather: "Weather",
   news: "News",
+  space: "Space weather",
+  place: "Place",
 };
 
 export function verificationLabel(status: VerificationStatus): string {

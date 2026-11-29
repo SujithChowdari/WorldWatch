@@ -1,4 +1,4 @@
-export const CATEGORIES = ["earthquake", "wildfire", "weather", "news"] as const;
+export const CATEGORIES = ["earthquake", "wildfire", "weather", "news", "space", "place"] as const;
 
 export type EventCategory = (typeof CATEGORIES)[number];
 

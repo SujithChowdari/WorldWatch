@@ -30,7 +30,7 @@ function TermsPage() {
         </p>
         <h2 className="pt-2 text-2xl">Copyright and trademarks</h2>
         <p>
-          Source material remains with its publisher. Watch The World does not claim ownership of earthquake data, satellite detections, weather alerts, headlines or article text. It shows only enough to identify the record and link to the original page. It does not republish full news articles.
+          Source material remains with its publisher. Watch The World does not claim ownership of earthquake data, satellite detections, weather alerts, space-weather alerts, headlines or article text. It shows only enough to identify the record and link to the original page. It does not republish full news articles. The named areas, ports and straits are a reference selection made for this site. Their pins are approximate centres of those places, not operational positions, vessel locations or an assessment of risk.
         </p>
         <p>
           Names such as USGS, NASA, NOAA, GDACS, BBC, The Guardian, Al Jazeera, CNA and Africanews are used to identify the source. They are not a claim of affiliation, sponsorship or endorsement. The public-feed approach is credited to OSIRIS. This site is not OSIRIS and does not include that project’s other tools.

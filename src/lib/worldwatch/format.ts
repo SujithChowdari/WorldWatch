@@ -8,6 +8,8 @@ export const CATEGORY_LABEL: Record<EventCategory, string> = {
   wildfire: "Hotspot",
   weather: "Weather",
   news: "News",
+  space: "Space weather",
+  place: "Place",
 };
 
 export function whenLabel(iso: string | null): string {
@@ -41,6 +43,10 @@ export function dotClass(category: EventCategory): string {
       return "bg-fire";
     case "weather":
       return "bg-weather";
+    case "space":
+      return "bg-space";
+    case "place":
+      return "bg-place";
     default:
       return "bg-news";
   }

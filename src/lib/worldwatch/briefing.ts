@@ -28,7 +28,7 @@ export function buildBriefing(snapshot: WorldSnapshot, now = Date.now()): DailyB
   const quakes = recent
     .filter((event) => event.category === "earthquake")
     .sort((a, b) => Number(b.measurements.magnitude ?? 0) - Number(a.measurements.magnitude ?? 0));
-  const weather = recent.filter((event) => event.category === "weather");
+  const weather = recent.filter((event) => event.category === "weather" || event.category === "space");
   const hotspots = recent.filter((event) => event.category === "wildfire");
   const news = top(
     recent.filter((event) => event.category === "news"),
@@ -68,6 +68,8 @@ export function buildBriefing(snapshot: WorldSnapshot, now = Date.now()): DailyB
       "Satellite hotspots are observations, not confirmed fires.",
       "Earthquake magnitude is not a measure of damage or casualties.",
       "News stories are not placed on the map, because the wires do not provide event coordinates.",
+      "Named areas, ports and straits are a reference list. They are not live tracking and not a threat assessment.",
+      "Space-weather alerts describe the Earth as a whole and have no map point.",
       "A feed that failed is omitted rather than filled in.",
     ],
     sources: snapshot.sources.map((source) => ({

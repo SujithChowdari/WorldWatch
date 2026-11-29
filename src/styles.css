@@ -14,6 +14,8 @@
   --color-fire: #ff8a00;
   --color-weather: #2f78ff;
   --color-news: #7dcea0;
+  --color-space: #d7b15a;
+  --color-place: #e2b340;
   --font-sans: "Outfit", ui-sans-serif, system-ui, sans-serif;
   --font-display: "Fraunces", ui-serif, Georgia, serif;
 }
@@ -175,7 +177,7 @@
 
 .filter-grid {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(4.4rem, 1fr));
   gap: 2px;
   border-radius: 12px;
   background: var(--color-bg);
@@ -392,6 +394,8 @@
 .ww-dot-wildfire { background: var(--color-fire); }
 .ww-dot-weather { background: var(--color-weather); }
 .ww-dot-news { background: var(--color-news); }
+.ww-dot-space { background: var(--color-space); }
+.ww-dot-place { background: var(--color-place); }
 
 .ww-pop h3 {
   margin: 0.35rem 0 0;

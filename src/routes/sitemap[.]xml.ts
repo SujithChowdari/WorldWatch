@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { allCountries } from "@/lib/worldwatch/countries";
 
-const PATHS = ["/", "/world", "/events", "/briefing/today", "/about", "/sources", "/privacy", "/terms", "/category/earthquakes", "/category/wildfires", "/category/weather", "/category/news"];
+const PATHS = ["/", "/world", "/events", "/briefing/today", "/about", "/sources", "/privacy", "/terms", "/category/earthquakes", "/category/wildfires", "/category/weather", "/category/news", "/category/space", "/category/places"];
 
 export const Route = createFileRoute("/sitemap.xml")({
   server: {

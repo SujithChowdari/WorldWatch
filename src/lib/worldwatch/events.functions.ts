@@ -2,7 +2,7 @@ import { createServerFn } from "@tanstack/react-start";
 import type { EventCategory } from "./types";
 import type { TimeWindow } from "./filter";
 
-const categories = new Set(["earthquake", "wildfire", "weather", "news", "all"]);
+const categories = new Set(["earthquake", "wildfire", "weather", "news", "space", "place", "all"]);
 const windows = new Set(["1h", "6h", "24h", "7d", "all"]);
 
 export interface SnapshotRequest {

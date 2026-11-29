@@ -6,7 +6,7 @@ import type { WorldEvent } from "@/lib/worldwatch/types";
 
 type MapEvent = Pick<
   WorldEvent,
-  "id" | "category" | "title" | "summary" | "location" | "measurements" | "occurredAt" | "publishedAt" | "source"
+  "id" | "category" | "title" | "summary" | "location" | "measurements" | "occurredAt" | "publishedAt" | "source" | "tags"
 >;
 
 function markerIcon(draw: (ctx: CanvasRenderingContext2D) => void): ImageData {
@@ -104,6 +104,58 @@ function newsIcon(): ImageData {
   });
 }
 
+function conflictIcon(): ImageData {
+  return markerIcon((ctx) => {
+    ctx.beginPath();
+    ctx.moveTo(32, 6);
+    ctx.lineTo(58, 32);
+    ctx.lineTo(32, 58);
+    ctx.lineTo(6, 32);
+    ctx.closePath();
+    ctx.fillStyle = "#e2b340";
+    ctx.fill();
+    ctx.lineWidth = 4;
+    ctx.strokeStyle = "#3a2a08";
+    ctx.stroke();
+  });
+}
+
+function portIcon(): ImageData {
+  return markerIcon((ctx) => {
+    ctx.fillStyle = "#2ad4c3";
+    ctx.beginPath();
+    ctx.arc(32, 26, 14, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = "#04221e";
+    ctx.lineWidth = 4;
+    ctx.lineCap = "round";
+    ctx.beginPath();
+    ctx.moveTo(32, 26);
+    ctx.lineTo(32, 54);
+    ctx.moveTo(20, 46);
+    ctx.lineTo(44, 46);
+    ctx.stroke();
+  });
+}
+
+function chokeIcon(): ImageData {
+  return markerIcon((ctx) => {
+    ctx.beginPath();
+    ctx.moveTo(10, 8);
+    ctx.lineTo(54, 8);
+    ctx.lineTo(38, 32);
+    ctx.lineTo(54, 56);
+    ctx.lineTo(10, 56);
+    ctx.lineTo(26, 32);
+    ctx.closePath();
+    ctx.fillStyle = "#c084fc";
+    ctx.fill();
+    ctx.lineWidth = 3;
+    ctx.strokeStyle = "#2a1244";
+    ctx.stroke();
+  });
+}
+
 function iconSize(selectedId: string): ExpressionSpecification {
   return ["case", ["==", ["get", "id"], selectedId], 1.15, 0.88];
 }
@@ -166,6 +218,7 @@ function points(events: MapEvent[]) {
         properties: {
           id: event.id,
           category: event.category,
+          marker: event.tags.find((tag) => tag === "conflict" || tag === "port" || tag === "chokepoint") ?? "",
           title: event.title,
           mag: typeof event.measurements.magnitude === "number" ? event.measurements.magnitude : 0,
         },
@@ -270,6 +323,9 @@ export function EventMap({
         map.addImage("icon-hotspot", hotspotIcon(), { pixelRatio: 2 });
         map.addImage("icon-storm", stormIcon(), { pixelRatio: 2 });
         map.addImage("icon-news", newsIcon(), { pixelRatio: 2 });
+        map.addImage("icon-conflict", conflictIcon(), { pixelRatio: 2 });
+        map.addImage("icon-port", portIcon(), { pixelRatio: 2 });
+        map.addImage("icon-choke", chokeIcon(), { pixelRatio: 2 });
         map.addLayer({
           id: "event-hit",
           type: "circle",
@@ -287,14 +343,24 @@ export function EventMap({
           layout: {
             "icon-image": [
               "match",
-              ["get", "category"],
-              "earthquake",
-              "icon-quake",
-              "wildfire",
-              "icon-hotspot",
-              "weather",
-              "icon-storm",
-              "icon-news",
+              ["get", "marker"],
+              "conflict",
+              "icon-conflict",
+              "port",
+              "icon-port",
+              "chokepoint",
+              "icon-choke",
+              [
+                "match",
+                ["get", "category"],
+                "earthquake",
+                "icon-quake",
+                "wildfire",
+                "icon-hotspot",
+                "weather",
+                "icon-storm",
+                "icon-news",
+              ],
             ],
             "icon-size": iconSize(selectedId ?? ""),
             "icon-allow-overlap": true,
@@ -417,9 +483,9 @@ export function EventMap({
         Explore live global events, understand developments and discover the stories shaping our world.
       </p>
       <p className="pointer-events-none absolute bottom-2 left-2 max-w-xs rounded-lg bg-bg/80 px-2 py-1 text-xs text-muted">
-        Drag to turn the globe. A flame is a satellite hotspot, not a confirmed fire.
+        Drag to turn the globe. A flame is a satellite hotspot, not a confirmed fire. A diamond is a named area, not an incident.
       </p>
-      <ul className="pointer-events-none absolute bottom-16 right-2 flex gap-2 rounded-lg bg-bg/80 px-2 py-1 text-[11px] text-fg">
+      <ul className="pointer-events-none absolute bottom-16 right-2 flex max-w-[11rem] flex-wrap justify-end gap-x-2 gap-y-1 rounded-lg bg-bg/80 px-2 py-1 text-[11px] text-fg">
         <li className="flex items-center gap-1">
           <svg viewBox="0 0 12 12" className="size-3.5" aria-hidden="true">
             <path d="M6 1 L11 11 H1 Z" fill="#ff2d4a" />
@@ -437,6 +503,25 @@ export function EventMap({
             <path d="M3 7 a3 3 0 0 1 2-4 a4 4 0 0 1 7 2 a2 2 0 0 1 0 4 H3 Z" fill="#2f78ff" />
           </svg>
           Storm
+        </li>
+        <li className="flex items-center gap-1">
+          <svg viewBox="0 0 12 12" className="size-3.5" aria-hidden="true">
+            <path d="M6 1 L11 6 L6 11 L1 6 Z" fill="#e2b340" />
+          </svg>
+          Area
+        </li>
+        <li className="flex items-center gap-1">
+          <svg viewBox="0 0 12 12" className="size-3.5" aria-hidden="true">
+            <circle cx="6" cy="4" r="2.4" fill="#2ad4c3" />
+            <path d="M6 6 V11 M3.5 9.5 H8.5" stroke="#2ad4c3" strokeWidth="1.4" />
+          </svg>
+          Port
+        </li>
+        <li className="flex items-center gap-1">
+          <svg viewBox="0 0 12 12" className="size-3.5" aria-hidden="true">
+            <path d="M1 1 H11 L8 6 L11 11 H1 L4 6 Z" fill="#c084fc" />
+          </svg>
+          Strait
         </li>
       </ul>
     </div>

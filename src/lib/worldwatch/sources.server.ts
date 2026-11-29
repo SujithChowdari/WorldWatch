@@ -1,4 +1,5 @@
 import { dedupeByHeadline, firmsObservedAt, locationFromNamedPlace, safeEventId, stripHtml, toIso, truncate } from "./normalize";
+import { referencePlaces } from "./places";
 import type { EventCategory, SourceHealth, WorldEvent, WorldSnapshot } from "./types";
 
 const UA = "Watch The World/1.0 (public events reader)";
@@ -608,6 +609,54 @@ async function loadNews(): Promise<WorldEvent[]> {
   return events;
 }
 
+async function loadSpaceWeather(): Promise<WorldEvent[]> {
+  const alerts = await readJson<{ product_id?: string; issue_datetime?: string; message?: string }[]>(
+    "https://services.swpc.noaa.gov/products/alerts.json",
+    8_000,
+  );
+  const fetchedAt = new Date().toISOString();
+  if (!Array.isArray(alerts)) throw new Error("Unexpected SWPC payload");
+  const seen = new Set<string>();
+  const events: WorldEvent[] = [];
+  for (const alert of alerts) {
+    const product = alert.product_id ?? "";
+    if (!product || seen.has(product)) continue;
+    seen.add(product);
+    const lines = (alert.message ?? "")
+      .split(/\r?\n/)
+      .map((line) => line.trim())
+      .filter(Boolean);
+    const headline =
+      lines.find((line) => /^(ALERT|WARNING|EXTENDED WARNING|WATCH|SUMMARY|CANCEL)/i.test(line)) ??
+      "NOAA space weather alert";
+    const issued = alert.issue_datetime?.match(/^(\d{4}-\d{2}-\d{2})[ T](\d{2}:\d{2}:\d{2})/);
+    const issuedAt = issued ? `${issued[1]}T${issued[2]}Z` : null;
+    events.push(
+      baseEvent({
+        sourceId: "swpc",
+        sourceEventId: `${product}-${issuedAt ?? fetchedAt}`,
+        category: "space",
+        title: truncate(headline, 140),
+        summary:
+          "NOAA Space Weather Prediction Center alert. It describes conditions for Earth and has no city or map point. Any NOAA scale in the title is the source’s own scale.",
+        location: { name: "Earth, no single point" },
+        occurredAt: issuedAt,
+        publishedAt: issuedAt,
+        updatedAt: issuedAt,
+        fetchedAt,
+        source: {
+          name: "NOAA SWPC",
+          url: "https://www.swpc.noaa.gov/products/alerts-watches-and-warnings",
+          attribution: "NOAA Space Weather Prediction Center",
+        },
+        tags: ["space-weather"],
+      }),
+    );
+    if (events.length >= 8) break;
+  }
+  return events;
+}
+
 const SOURCE_META: Record<
   string,
   { name: string; category: EventCategory | "mixed"; attribution: string; homepage: string; coverage: string }
@@ -654,26 +703,46 @@ const SOURCE_META: Record<
     homepage: "https://www.bbc.com/news/world",
     coverage: "Recent headlines only. No article text is stored. No coordinates are inferred.",
   },
+  swpc: {
+    name: "NOAA SWPC",
+    category: "space",
+    attribution: "NOAA Space Weather Prediction Center",
+    homepage: "https://www.swpc.noaa.gov/",
+    coverage: "Recent space-weather alerts. They have no map point.",
+  },
+  places: {
+    name: "Named places",
+    category: "place",
+    attribution: "Watch The World reference list",
+    homepage: "https://en.wikipedia.org/wiki/Strait",
+    coverage: "A short list of widely reported areas, major ports and sea passages. Not a live feed and not a threat score.",
+  },
 };
 
 export async function loadSnapshot(): Promise<WorldSnapshot> {
-  const [usgs, firms, eonet, gdacs, nws, news] = await Promise.all([
+  const [usgs, firms, eonet, gdacs, nws, news, swpc] = await Promise.all([
     loadSource("usgs", 90_000, loadEarthquakes),
     loadSource("firms", 8 * 60_000, loadFires),
     loadSource("eonet", 5 * 60_000, loadEonet),
     loadSource("gdacs", 5 * 60_000, loadGdacs),
     loadSource("nws", 3 * 60_000, loadNws),
     loadSource("news", 5 * 60_000, loadNews),
+    loadSource("swpc", 5 * 60_000, loadSpaceWeather),
   ]);
 
-  const bundles = { usgs, firms, eonet, gdacs, nws, news };
-  const events = dedupeByHeadline(
-    [usgs, firms, eonet, gdacs, nws, news].flatMap((bundle) => bundle.events),
-  ).sort((a, b) => {
-    const ta = Date.parse(a.occurredAt ?? a.publishedAt ?? "") || 0;
-    const tb = Date.parse(b.occurredAt ?? b.publishedAt ?? "") || 0;
-    return tb - ta;
-  });
+  const fetchedAt = new Date().toISOString();
+  const placeEvents = referencePlaces(news.events, fetchedAt);
+  const bundles = { usgs, firms, eonet, gdacs, nws, news, swpc };
+  const events = [
+    ...dedupeByHeadline(
+      [usgs, firms, eonet, gdacs, nws, news, swpc].flatMap((bundle) => bundle.events),
+    ).sort((a, b) => {
+      const ta = Date.parse(a.occurredAt ?? a.publishedAt ?? "") || 0;
+      const tb = Date.parse(b.occurredAt ?? b.publishedAt ?? "") || 0;
+      return tb - ta;
+    }),
+    ...placeEvents,
+  ];
 
   const sources: SourceHealth[] = Object.entries(bundles).map(([id, bundle]) => {
     const meta = SOURCE_META[id];
@@ -686,8 +755,23 @@ export async function loadSnapshot(): Promise<WorldSnapshot> {
       coverage: meta?.coverage ?? "",
     };
   });
+  const placeMeta = SOURCE_META.places;
+  sources.push({
+    id: "places",
+    ok: true,
+    stale: false,
+    fetchedAt,
+    lastAttemptAt: fetchedAt,
+    error: null,
+    eventCount: placeEvents.length,
+    name: placeMeta?.name ?? "Named places",
+    category: placeMeta?.category ?? "place",
+    attribution: placeMeta?.attribution ?? "",
+    homepage: placeMeta?.homepage ?? "",
+    coverage: placeMeta?.coverage ?? "",
+  });
 
-  return { events, sources, generatedAt: new Date().toISOString() };
+  return { events, sources, generatedAt: fetchedAt };
 }
 
 export async function findEvent(id: string): Promise<WorldEvent | null> {

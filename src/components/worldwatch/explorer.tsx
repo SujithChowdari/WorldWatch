@@ -157,12 +157,12 @@ function Tools({
     <div className="flex flex-col lg:h-full lg:min-h-0 lg:flex-1">
       <div className="shrink-0 space-y-2 border-b border-line px-3 py-2">
         <div className="flex items-baseline justify-between gap-2">
-          <h1 className="font-display text-2xl leading-none">Events</h1>
-          <button type="button" onClick={onReset} className="text-base text-accent">
+          <h1 className="font-display text-lg leading-none">Events</h1>
+          <button type="button" onClick={onReset} className="text-xs text-accent">
             Reset view
           </button>
         </div>
-        <p className="text-sm leading-snug tabular-nums text-muted">
+        <p className="text-[11px] leading-snug tabular-nums text-muted">
           {counts.earthquake} quakes · {counts.wildfire} hotspots · {counts.weather} storms · {counts.news} headlines ·{" "}
           {counts.space} space · {snapshot.events.filter((event) => event.tags.includes("conflict")).length} conflict · {whenLabel(snapshot.generatedAt)}
         </p>
@@ -172,11 +172,11 @@ function Tools({
             value={search}
             onChange={(event) => setSearch(event.target.value)}
             placeholder="Search place, source, headline"
-            className="h-11 w-full rounded-lg border border-line bg-bg px-3 text-base text-fg placeholder:text-muted"
+            className="h-8 w-full rounded-lg border border-line bg-bg px-2.5 text-xs text-fg placeholder:text-muted"
           />
         </label>
         <fieldset>
-          <legend className="text-sm text-muted">Events</legend>
+          <legend className="text-[11px] text-muted">Events</legend>
           <div className="filter-grid mt-1" role="group" aria-label="Event category">
             {CATS.filter((item) => !lockCategory || item.id === category || item.id === "all").map((item) => (
               <FilterButton key={item.id} pressed={category === item.id} onClick={() => setCategory(item.id)}>
@@ -186,7 +186,7 @@ function Tools({
           </div>
         </fieldset>
         <fieldset>
-          <legend className="text-sm text-muted">When</legend>
+          <legend className="text-[11px] text-muted">When</legend>
           <div className="filter-grid mt-1" role="group" aria-label="Time window">
             {WINDOWS.map((item) => (
               <FilterButton key={item.id} pressed={window === item.id} onClick={() => setWindow(item.id)}>
@@ -195,12 +195,12 @@ function Tools({
             ))}
           </div>
         </fieldset>
-        <p className="text-sm text-muted">
+        <p className="text-[11px] text-muted">
           {mappedCount} on the globe
           {filtered.length - mappedCount > 0 ? ` · ${filtered.length - mappedCount} without a point` : ""}
         </p>
         {quiet.length > 0 ? (
-          <p className="text-sm leading-snug text-muted">
+          <p className="text-[11px] leading-snug text-muted">
             No response from {quiet.map((source) => source.name).join(" and ")}. The other feeds are still shown.
           </p>
         ) : null}

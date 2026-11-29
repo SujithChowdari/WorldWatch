@@ -29,24 +29,24 @@ export function EventCard({
           : "rounded-xl border border-line bg-surface p-3"
       }
     >
-      <div className="flex items-center gap-2 text-sm text-muted">
-        <span className={`size-2.5 shrink-0 rounded-full ${dotClass(event.category)}`} aria-hidden="true" />
+      <div className="flex items-center gap-2 text-xs tracking-wide text-muted">
+        <span className={`size-2 shrink-0 rounded-full ${dotClass(event.category)}`} aria-hidden="true" />
         <span>{recordLabel(event)}</span>
         <time className="ml-auto tabular-nums" dateTime={stamp ?? undefined}>
           {whenLabel(stamp)}
         </time>
       </div>
-      <h3 className="mt-1 text-lg leading-snug text-fg">{event.title}</h3>
-      <p className="mt-0.5 text-base text-muted">{placeLabel(event)}</p>
-      <p className={selected ? "mt-1 text-base leading-relaxed text-fg" : "mt-1 line-clamp-3 text-base leading-relaxed text-fg"}>
+      <h3 className="mt-1 text-sm leading-snug text-fg">{event.title}</h3>
+      <p className="mt-0.5 text-xs text-muted">{placeLabel(event)}</p>
+      <p className={selected ? "mt-1 text-xs leading-relaxed text-fg/90" : "mt-1 line-clamp-2 text-xs leading-relaxed text-fg/90"}>
         {event.summary}
       </p>
-      <div className="mt-2 flex items-center justify-between gap-3 text-base text-muted">
+      <div className="mt-2 flex items-center justify-between gap-3 text-xs text-muted">
         <span>{event.source.name}</span>
         {event.significance ? <span>{event.significance.label}</span> : null}
       </div>
       {selected ? (
-        <dl className="mt-2 space-y-1 text-base text-muted">
+        <dl className="mt-2 space-y-1 text-xs text-muted">
           <div className="flex justify-between gap-3">
             <dt>Occurred</dt>
             <dd className="tabular-nums text-fg">{whenLabel(event.occurredAt)}</dd>
@@ -62,7 +62,7 @@ export function EventCard({
           <button
             type="button"
             onClick={() => onSelect(event)}
-            className="inline-flex h-10 items-center rounded-full bg-surface-2 px-3 text-base text-fg"
+            className="h-7 rounded-full bg-surface-2 px-3 text-xs text-fg"
           >
             {selected ? "Close" : readable ? "Read" : "Show on map"}
           </button>
@@ -70,7 +70,7 @@ export function EventCard({
         <Link
           to="/events/$eventId"
           params={{ eventId: event.id }}
-          className="inline-flex h-10 items-center rounded-full px-3 text-base text-accent"
+          className="inline-flex h-7 items-center rounded-full px-3 text-xs text-accent"
         >
           Details
         </Link>
@@ -79,7 +79,7 @@ export function EventCard({
             href={event.source.url}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex h-10 items-center rounded-full px-3 text-base text-accent"
+            className="inline-flex h-7 items-center rounded-full px-3 text-xs text-accent"
           >
             Source
           </a>

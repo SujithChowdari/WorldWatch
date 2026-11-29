@@ -1,14 +1,14 @@
 @import "tailwindcss";
 
 @theme {
-  --color-bg: #071018;
-  --color-bg-top: #102433;
-  --color-surface: #10202c;
-  --color-surface-2: #173044;
-  --color-fg: #f4f7f8;
-  --color-muted: #8eabbb;
-  --color-line: #245066;
-  --color-accent: #2ad4c3;
+  --color-bg: #1e4d66;
+  --color-bg-top: #2a6d8c;
+  --color-surface: #265c78;
+  --color-surface-2: #317494;
+  --color-fg: #f7fbfc;
+  --color-muted: #d7ebf3;
+  --color-line: #9ecfe0;
+  --color-accent: #5ef0e0;
   --color-accent-ink: #04221e;
   --color-quake: #ff2d4a;
   --color-fire: #ff8a00;
@@ -23,6 +23,7 @@
 @layer base {
   html {
     color-scheme: dark;
+    font-size: 112.5%;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
@@ -32,6 +33,8 @@
     background-color: var(--color-bg);
     color: var(--color-fg);
     font-family: var(--font-sans);
+    font-weight: 500;
+    line-height: 1.55;
     min-height: 100vh;
   }
 
@@ -76,7 +79,7 @@
 
 .top-bar {
   display: flex;
-  height: 3.5rem;
+  height: 4rem;
   shrink: 0;
   align-items: center;
   justify-content: space-between;
@@ -163,7 +166,7 @@
   border-radius: 0.6rem;
   background: var(--color-surface);
   padding: 0.35rem 0.55rem;
-  font-size: 0.75rem;
+  font-size: 0.95rem;
   color: var(--color-fg);
   white-space: nowrap;
   opacity: 0;
@@ -177,19 +180,25 @@
 
 .filter-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(4.4rem, 1fr));
-  gap: 2px;
+  grid-template-columns: repeat(auto-fit, minmax(5.6rem, 1fr));
+  gap: 3px;
   border-radius: 12px;
   background: var(--color-bg);
-  padding: 2px;
+  padding: 3px;
 }
 
 .filter-grid button {
-  min-height: 1.75rem;
+  min-height: 2.5rem;
   border-radius: 8px;
-  padding: 0.15rem 0.1rem;
-  font-size: 0.7rem;
-  line-height: 1.1;
+  padding: 0.3rem 0.35rem;
+  font-size: 1rem;
+  line-height: 1.2;
+}
+
+@media (max-width: 40rem) {
+  .filter-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
 }
 
 .coffee-fab {
@@ -216,8 +225,8 @@
   border-radius: 0.75rem;
   background: var(--color-surface);
   padding: 0.45rem 0.6rem;
-  font-size: 0.75rem;
-  line-height: 1.35;
+  font-size: 1rem;
+  line-height: 1.45;
   color: var(--color-fg);
   text-align: left;
   opacity: 0;
@@ -229,13 +238,25 @@
   opacity: 1;
 }
 
-@media (min-width: 64rem) {
+@media (max-width: 63.99rem) {
   .coffee-fab {
-    bottom: 1.25rem;
+    top: 8.5rem;
+    right: auto;
+    bottom: auto;
+    left: 0.75rem;
+  }
+
+  .coffee-tip {
+    right: auto;
+    left: calc(100% + 0.6rem);
   }
 }
 
 @media (min-width: 64rem) {
+  .coffee-fab {
+    bottom: 1.25rem;
+  }
+
   .app-shell {
     height: 100dvh;
     overflow: hidden;
@@ -250,7 +271,7 @@
   }
 
   .app-frame.with-events {
-    grid-template-columns: 4.75rem 26rem minmax(0, 1fr);
+    grid-template-columns: 4.75rem 30rem minmax(0, 1fr);
   }
 
   .nav-rail {
@@ -380,7 +401,7 @@
   display: flex;
   align-items: center;
   gap: 0.4rem;
-  font-size: 0.75rem;
+  font-size: 1rem;
   color: var(--color-muted);
 }
 
@@ -399,15 +420,15 @@
 
 .ww-pop h3 {
   margin: 0.35rem 0 0;
-  font-size: 1rem;
-  line-height: 1.3;
+  font-size: 1.15rem;
+  line-height: 1.35;
 }
 
 .ww-pop-meta,
 .ww-pop-body {
   margin: 0.35rem 0 0;
-  font-size: 0.8rem;
-  line-height: 1.4;
+  font-size: 1.05rem;
+  line-height: 1.45;
   color: var(--color-muted);
 }
 
@@ -420,7 +441,7 @@
   flex-wrap: wrap;
   gap: 0.75rem;
   margin-top: 0.7rem;
-  font-size: 0.8rem;
+  font-size: 1.05rem;
 }
 
 .ww-pop-actions a {

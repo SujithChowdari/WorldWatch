@@ -33,7 +33,7 @@ export function Shell({ children, events }: { children: ReactNode; events?: Reac
           </span>
           <span className="truncate font-display text-lg leading-none tracking-tight">Watch The World</span>
         </Link>
-        <nav className="flex shrink-0 items-center gap-4 text-sm text-muted" aria-label="Legal">
+        <nav className="flex shrink-0 items-center gap-3 text-sm text-fg" aria-label="Legal">
           <Link to="/privacy" className="hover:text-fg">
             Privacy
           </Link>
@@ -87,7 +87,7 @@ export function Shell({ children, events }: { children: ReactNode; events?: Reac
                   }
                 >
                   <Icon className="size-5" aria-hidden="true" />
-                  <span className="text-xs">{item.label}</span>
+                  <span className="text-sm">{item.label}</span>
                 </Link>
               </li>
             );
@@ -111,7 +111,7 @@ export function Shell({ children, events }: { children: ReactNode; events?: Reac
 
 export function Footer() {
   return (
-    <footer className="border-t border-line px-4 py-8 text-sm text-muted">
+    <footer className="border-t border-line px-4 py-8 text-base text-fg">
       <div className="mx-auto flex max-w-3xl flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <p>Public events, named sources, no account required.</p>
         <Link to="/sources" className="hover:text-fg">

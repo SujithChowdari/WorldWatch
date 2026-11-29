@@ -479,13 +479,13 @@ export function EventMap({
   return (
     <div className="relative h-full min-h-72 w-full bg-bg" role="region" aria-label="Global event globe">
       <div ref={holder} className="h-full w-full" />
-      <p className="pointer-events-none absolute right-14 top-3 z-10 max-w-56 rounded-xl bg-bg/80 px-3 py-2 text-right text-xs leading-snug text-fg backdrop-blur-md">
+      <p className="pointer-events-none absolute right-14 top-3 z-10 max-w-72 rounded-xl bg-bg/90 px-3 py-2 text-right text-base leading-snug text-fg backdrop-blur-md">
         Explore live global events, understand developments and discover the stories shaping our world.
       </p>
-      <p className="pointer-events-none absolute bottom-2 left-2 max-w-xs rounded-lg bg-bg/80 px-2 py-1 text-xs text-muted">
+      <p className="pointer-events-none absolute bottom-2 left-2 hidden max-w-[12.5rem] rounded-lg bg-bg/90 px-2.5 py-1.5 text-sm leading-snug text-fg md:block">
         Drag to turn the globe. A flame is a satellite hotspot, not a confirmed fire. A diamond is a conflict zone named in a current headline, not the incident itself.
       </p>
-      <ul className="pointer-events-none absolute bottom-16 right-2 flex max-w-[11rem] flex-wrap justify-end gap-x-2 gap-y-1 rounded-lg bg-bg/80 px-2 py-1 text-[11px] text-fg">
+      <ul className="pointer-events-none absolute bottom-16 right-2 flex max-w-[14rem] flex-wrap justify-end gap-x-2 gap-y-1 rounded-lg bg-bg/90 px-2.5 py-1.5 text-sm text-fg">
         <li className="flex items-center gap-1">
           <svg viewBox="0 0 12 12" className="size-3.5" aria-hidden="true">
             <path d="M6 1 L11 11 H1 Z" fill="#ff2d4a" />

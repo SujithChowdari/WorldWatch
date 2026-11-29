@@ -70,10 +70,10 @@ const SOURCES: { name: string; url: string; kind: string; note: string }[] = [
     note: "Recent alerts and warnings. They describe conditions for Earth and are not given a point on the map.",
   },
   {
-    name: "Named areas, ports and passages",
+    name: "Conflict zones, ports and passages",
     url: "https://en.wikipedia.org/wiki/Strait",
-    kind: "Reference places",
-    note: "A short list kept by this site: widely reported areas, major ports and sea passages. A diamond is an area, not a battle. An anchor is a port, not a ship. A pinch mark is a strait, not a closure or a threat level.",
+    kind: "Only when a headline names them",
+    note: "Not shown on their own. A conflict zone, port or strait appears only when a current headline names it. A diamond is that area, not a battle. An anchor is a port, not a ship. A pinch mark is a strait, not a closure.",
   },
   {
     name: "OpenFreeMap, OpenMapTiles and OpenStreetMap",
@@ -88,7 +88,7 @@ export const Route = createFileRoute("/sources")({
     pageMeta({
       title: "Public data sources and credits — Watch The World",
       description:
-        "Watch The World reads USGS, NASA FIRMS, NASA EONET, GDACS, NOAA weather and space weather, public news wires, and a short list of named places.",
+        "Watch The World reads USGS, NASA FIRMS, NASA EONET, GDACS, NOAA weather and space weather, and public news wires. A conflict zone is shown only when a headline names it.",
       path: "/sources",
     }),
   component: SourcesPage,

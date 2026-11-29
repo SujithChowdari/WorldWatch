@@ -68,7 +68,7 @@ export function buildBriefing(snapshot: WorldSnapshot, now = Date.now()): DailyB
       "Satellite hotspots are observations, not confirmed fires.",
       "Earthquake magnitude is not a measure of damage or casualties.",
       "News stories are not placed on the map, because the wires do not provide event coordinates.",
-      "Named areas, ports and straits are a reference list. They are not live tracking and not a threat assessment.",
+      "A conflict zone, port or strait is placed on the map only when a current headline names it. The pin is that area, not an incident and not an assessment.",
       "Space-weather alerts describe the Earth as a whole and have no map point.",
       "A feed that failed is omitted rather than filled in.",
     ],

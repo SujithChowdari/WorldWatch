@@ -31,7 +31,7 @@ function AboutPage() {
             . Watch The World does not carry over that platform’s cameras, scanners or other sensitive tools.
           </p>
           <p>
-            Every record keeps the link it came from. The site shows that source record and does not add its own interpretation. If a feed fails, the others stay up. Named areas, ports and straits are the exception: they are a short reference list of public places, not a live feed and not an assessment.
+            Every record keeps the link it came from. The site shows that source record and does not add its own interpretation. If a feed fails, the others stay up. A conflict zone, port or strait is shown only when a current headline names it. The pin is that named area, not an incident location and not an assessment.
           </p>
           <p className="text-muted">
             Magnitude is not damage. A hotspot is not a confirmed fire. A headline is not a verified fact.

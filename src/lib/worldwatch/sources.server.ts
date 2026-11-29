@@ -713,9 +713,9 @@ const SOURCE_META: Record<
   places: {
     name: "Named places",
     category: "place",
-    attribution: "Watch The World reference list",
+    attribution: "Watch The World, from current headlines only",
     homepage: "https://en.wikipedia.org/wiki/Strait",
-    coverage: "A short list of widely reported areas, major ports and sea passages. Not a live feed and not a threat score.",
+    coverage: "A conflict zone, port or strait is included only when a headline in this snapshot names it. Not a live feed and not a threat score.",
   },
 };
 

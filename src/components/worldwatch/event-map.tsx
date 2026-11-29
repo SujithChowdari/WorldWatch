@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react";
 import type { ExpressionSpecification, GeoJSONSource, Map as MapLibreMap, Popup } from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
-import { CATEGORY_LABEL, placeLabel, whenLabel } from "@/lib/worldwatch/format";
+import { placeLabel, recordLabel, whenLabel } from "@/lib/worldwatch/format";
 import type { WorldEvent } from "@/lib/worldwatch/types";
 
 type MapEvent = Pick<
@@ -168,7 +168,7 @@ function popupNode(event: MapEvent): HTMLElement {
   kicker.className = "ww-pop-kicker";
   const dot = document.createElement("span");
   dot.className = `ww-dot ww-dot-${event.category}`;
-  kicker.append(dot, document.createTextNode(CATEGORY_LABEL[event.category]));
+  kicker.append(dot, document.createTextNode(recordLabel(event)));
 
   const title = document.createElement("h3");
   title.textContent = event.title;
@@ -483,7 +483,7 @@ export function EventMap({
         Explore live global events, understand developments and discover the stories shaping our world.
       </p>
       <p className="pointer-events-none absolute bottom-2 left-2 max-w-xs rounded-lg bg-bg/80 px-2 py-1 text-xs text-muted">
-        Drag to turn the globe. A flame is a satellite hotspot, not a confirmed fire. A diamond is a named area, not an incident.
+        Drag to turn the globe. A flame is a satellite hotspot, not a confirmed fire. A diamond is a conflict zone named in a current headline, not the incident itself.
       </p>
       <ul className="pointer-events-none absolute bottom-16 right-2 flex max-w-[11rem] flex-wrap justify-end gap-x-2 gap-y-1 rounded-lg bg-bg/80 px-2 py-1 text-[11px] text-fg">
         <li className="flex items-center gap-1">
@@ -508,7 +508,7 @@ export function EventMap({
           <svg viewBox="0 0 12 12" className="size-3.5" aria-hidden="true">
             <path d="M6 1 L11 6 L6 11 L1 6 Z" fill="#e2b340" />
           </svg>
-          Area
+          Conflict
         </li>
         <li className="flex items-center gap-1">
           <svg viewBox="0 0 12 12" className="size-3.5" aria-hidden="true">

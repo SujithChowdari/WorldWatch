@@ -23,7 +23,7 @@ const COPY: Record<EventCategory, string> = {
   weather: "Severe weather alerts from the U.S. National Weather Service, with open environmental alerts when those feeds answer.",
   news: "Headlines from BBC, The Guardian, Al Jazeera, CNA and Africanews. No coordinates are guessed from a story.",
   space: "Recent NOAA Space Weather Prediction Center alerts. They describe Earth as a whole and are not placed on the map.",
-  place: "Named areas in public reporting, plus well-known ports and sea passages. These are reference pins, not live tracking or a threat score.",
+  place: "Conflict zones appear only when a current headline names that area. The pin is the area, not the site of an incident, and it is not a threat score.",
 };
 
 export const Route = createFileRoute("/category/$category")({

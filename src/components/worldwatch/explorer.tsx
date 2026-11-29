@@ -22,7 +22,7 @@ const CATS: { id: EventCategory | "all"; label: string }[] = [
   { id: "weather", label: "Storms" },
   { id: "news", label: "News" },
   { id: "space", label: "Space" },
-  { id: "place", label: "Places" },
+  { id: "place", label: "Conflict" },
 ];
 
 export function Explorer({
@@ -54,6 +54,7 @@ export function Explorer({
       country: initialCountry || undefined,
       limit: 80,
     });
+    if (category === "place") return queried.filter((event) => event.tags.includes("conflict"));
     if (category !== "all") return queried;
     const places = snapshot.events.filter(
       (event) =>
@@ -61,7 +62,7 @@ export function Explorer({
         matchesQuery(event, {
           search: search || undefined,
           country: initialCountry || undefined,
-          window: "all",
+          window,
         }),
     );
     return [...queried.filter((event) => !event.tags.includes("reference")), ...places];
@@ -74,7 +75,12 @@ export function Explorer({
         search,
         country: initialCountry || undefined,
         limit: 1000,
-      }).filter((event) => event.location.latitude !== undefined && event.location.longitude !== undefined),
+      }).filter(
+        (event) =>
+          event.location.latitude !== undefined &&
+          event.location.longitude !== undefined &&
+          (category !== "place" || event.tags.includes("conflict")),
+      ),
     [snapshot.events, category, window, search, initialCountry],
   );
 
@@ -158,7 +164,7 @@ function Tools({
         </div>
         <p className="text-[11px] leading-snug tabular-nums text-muted">
           {counts.earthquake} quakes · {counts.wildfire} hotspots · {counts.weather} storms · {counts.news} headlines ·{" "}
-          {counts.space} space · {counts.place} places · {whenLabel(snapshot.generatedAt)}
+          {counts.space} space · {snapshot.events.filter((event) => event.tags.includes("conflict")).length} conflict · {whenLabel(snapshot.generatedAt)}
         </p>
         <label className="block">
           <span className="sr-only">Search events</span>

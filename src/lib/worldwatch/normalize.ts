@@ -130,7 +130,7 @@ export const CATEGORY_LABEL: Record<EventCategory, string> = {
   weather: "Weather",
   news: "News",
   space: "Space weather",
-  place: "Place",
+  place: "Conflict zone",
 };
 
 export function verificationLabel(status: VerificationStatus): string {

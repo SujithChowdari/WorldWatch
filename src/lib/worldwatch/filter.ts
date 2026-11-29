@@ -27,7 +27,7 @@ export function eventInstant(event: WorldEvent): number | null {
 }
 
 export function inWindow(event: WorldEvent, window: TimeWindow, now = Date.now()): boolean {
-  if (window === "all" || event.tags.includes("reference")) return true;
+  if (window === "all") return true;
   const instant = eventInstant(event);
   if (instant === null) return false;
   return now - instant <= WINDOW_MS[window] && instant <= now + 5 * 60 * 1000;

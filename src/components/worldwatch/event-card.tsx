@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { useEffect, useRef } from "react";
-import { CATEGORY_LABEL, dotClass, placeLabel, whenLabel } from "@/lib/worldwatch/format";
+import { dotClass, placeLabel, recordLabel, whenLabel } from "@/lib/worldwatch/format";
 import type { WorldEvent } from "@/lib/worldwatch/types";
 
 export function EventCard({
@@ -31,7 +31,7 @@ export function EventCard({
     >
       <div className="flex items-center gap-2 text-xs tracking-wide text-muted">
         <span className={`size-2 shrink-0 rounded-full ${dotClass(event.category)}`} aria-hidden="true" />
-        <span>{CATEGORY_LABEL[event.category]}</span>
+        <span>{recordLabel(event)}</span>
         <time className="ml-auto tabular-nums" dateTime={stamp ?? undefined}>
           {whenLabel(stamp)}
         </time>

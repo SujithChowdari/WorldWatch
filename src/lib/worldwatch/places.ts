@@ -1,5 +1,5 @@
-import { safeEventId } from "./normalize";
-import type { WorldEvent } from "./types";
+import { safeEventId } from "./normalize.ts";
+import type { WorldEvent } from "./types.ts";
 
 type NamedPlace = {
   id: string;
@@ -153,7 +153,7 @@ const PLACES: NamedPlace[] = [
     longitude: 103.84,
     url: "https://en.wikipedia.org/wiki/Port_of_Singapore",
     note: "A named commercial port. This is not a live ship position, an arrival board, or a security status.",
-    keywords: [],
+    keywords: ["port of singapore"],
   },
   {
     id: "rotterdam",
@@ -166,7 +166,7 @@ const PLACES: NamedPlace[] = [
     longitude: 4.14,
     url: "https://en.wikipedia.org/wiki/Port_of_Rotterdam",
     note: "A named commercial port. This is not a live ship position, an arrival board, or a security status.",
-    keywords: [],
+    keywords: ["port of rotterdam"],
   },
   {
     id: "shanghai",
@@ -179,7 +179,7 @@ const PLACES: NamedPlace[] = [
     longitude: 121.6,
     url: "https://en.wikipedia.org/wiki/Port_of_Shanghai",
     note: "A named commercial port. This is not a live ship position, an arrival board, or a security status.",
-    keywords: [],
+    keywords: ["port of shanghai"],
   },
   {
     id: "los-angeles",
@@ -192,7 +192,7 @@ const PLACES: NamedPlace[] = [
     longitude: -118.26,
     url: "https://en.wikipedia.org/wiki/Port_of_Los_Angeles",
     note: "A named commercial port. This is not a live ship position, an arrival board, or a security status.",
-    keywords: [],
+    keywords: ["port of los angeles"],
   },
   {
     id: "jebel-ali",
@@ -205,7 +205,7 @@ const PLACES: NamedPlace[] = [
     longitude: 55.06,
     url: "https://en.wikipedia.org/wiki/Port_of_Jebel_Ali",
     note: "A named commercial port. This is not a live ship position, an arrival board, or a security status.",
-    keywords: [],
+    keywords: ["jebel ali"],
   },
   {
     id: "busan",
@@ -218,7 +218,7 @@ const PLACES: NamedPlace[] = [
     longitude: 129.07,
     url: "https://en.wikipedia.org/wiki/Port_of_Busan",
     note: "A named commercial port. This is not a live ship position, an arrival board, or a security status.",
-    keywords: [],
+    keywords: ["port of busan"],
   },
   {
     id: "santos",
@@ -231,7 +231,7 @@ const PLACES: NamedPlace[] = [
     longitude: -46.3,
     url: "https://en.wikipedia.org/wiki/Port_of_Santos",
     note: "A named commercial port. This is not a live ship position, an arrival board, or a security status.",
-    keywords: [],
+    keywords: ["port of santos"],
   },
   {
     id: "hormuz",
@@ -242,7 +242,7 @@ const PLACES: NamedPlace[] = [
     longitude: 56.25,
     url: "https://en.wikipedia.org/wiki/Strait_of_Hormuz",
     note: "A named sea passage. This is the strait itself, not a ship, a closure, or a threat level.",
-    keywords: [],
+    keywords: ["hormuz"],
   },
   {
     id: "malacca",
@@ -253,7 +253,7 @@ const PLACES: NamedPlace[] = [
     longitude: 101.2,
     url: "https://en.wikipedia.org/wiki/Strait_of_Malacca",
     note: "A named sea passage. This is the strait itself, not a ship, a closure, or a threat level.",
-    keywords: [],
+    keywords: ["malacca"],
   },
   {
     id: "suez",
@@ -266,7 +266,7 @@ const PLACES: NamedPlace[] = [
     longitude: 32.35,
     url: "https://en.wikipedia.org/wiki/Suez_Canal",
     note: "A named canal. This is the waterway, not a transit queue or a closure report.",
-    keywords: [],
+    keywords: ["suez"],
   },
   {
     id: "bab-el-mandeb",
@@ -277,7 +277,7 @@ const PLACES: NamedPlace[] = [
     longitude: 43.33,
     url: "https://en.wikipedia.org/wiki/Bab-el-Mandeb",
     note: "A named sea passage. This is the strait itself, not a ship, a closure, or a threat level.",
-    keywords: [],
+    keywords: ["bab el-mandeb", "bab-el-mandeb", "bab al-mandab"],
   },
   {
     id: "panama",
@@ -290,7 +290,7 @@ const PLACES: NamedPlace[] = [
     longitude: -79.68,
     url: "https://en.wikipedia.org/wiki/Panama_Canal",
     note: "A named canal. This is the waterway, not a transit queue or a closure report.",
-    keywords: [],
+    keywords: ["panama canal"],
   },
   {
     id: "gibraltar",
@@ -301,7 +301,7 @@ const PLACES: NamedPlace[] = [
     longitude: -5.5,
     url: "https://en.wikipedia.org/wiki/Strait_of_Gibraltar",
     note: "A named sea passage. This is the strait itself, not a ship or a closure.",
-    keywords: [],
+    keywords: ["strait of gibraltar"],
   },
   {
     id: "bosphorus",
@@ -314,7 +314,7 @@ const PLACES: NamedPlace[] = [
     longitude: 29.05,
     url: "https://en.wikipedia.org/wiki/Bosphorus",
     note: "A named sea passage. This is the strait itself, not a ship queue or a closure.",
-    keywords: [],
+    keywords: ["bosphorus", "bosporus"],
   },
   {
     id: "cape-good-hope",
@@ -327,7 +327,7 @@ const PLACES: NamedPlace[] = [
     longitude: 18.47,
     url: "https://en.wikipedia.org/wiki/Cape_of_Good_Hope",
     note: "A named passage around southern Africa. This is the cape, not a ship route status.",
-    keywords: [],
+    keywords: ["cape of good hope"],
   },
   {
     id: "taiwan-strait",
@@ -338,7 +338,7 @@ const PLACES: NamedPlace[] = [
     longitude: 119.5,
     url: "https://en.wikipedia.org/wiki/Taiwan_Strait",
     note: "A named sea passage. This pin marks the strait, not a military status or a ship.",
-    keywords: [],
+    keywords: ["taiwan strait"],
   },
 ];
 
@@ -346,51 +346,72 @@ function mentions(place: NamedPlace, news: WorldEvent[]): WorldEvent[] {
   if (place.keywords.length === 0) return [];
   return news.filter((event) => {
     const text = `${event.title} ${event.summary}`.toLowerCase();
-    return place.keywords.some((keyword) => text.includes(keyword));
+    return place.keywords.some((keyword) => {
+      const escaped = keyword.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      return new RegExp(`(?:^|[^a-z0-9])${escaped}(?:[^a-z0-9]|$)`, "i").test(text);
+    });
   });
 }
 
+function newest(related: WorldEvent[]): string | null {
+  let best: string | null = null;
+  let bestMs = -1;
+  for (const event of related) {
+    const raw = event.occurredAt ?? event.publishedAt ?? event.updatedAt;
+    const ms = raw ? Date.parse(raw) : Number.NaN;
+    if (!Number.isNaN(ms) && ms >= bestMs) {
+      bestMs = ms;
+      best = raw;
+    }
+  }
+  return best;
+}
+
 export function referencePlaces(news: WorldEvent[], fetchedAt: string): WorldEvent[] {
-  return PLACES.map((place) => {
+  const events: WorldEvent[] = [];
+  for (const place of PLACES) {
     const related = mentions(place, news).slice(0, 3);
-    const headlineNote =
-      place.kind === "conflict"
-        ? related.length > 0
-          ? ` Headlines in this snapshot that name it: ${related.map((event) => event.title).join("; ")}.`
-          : " No headline in the current snapshot names this area."
-        : "";
-    return {
+    if (related.length === 0) continue;
+    const when = newest(related);
+    const headlines = related.map((event) => event.title).join("; ");
+    const conflict = place.kind === "conflict";
+    events.push({
       id: safeEventId("places", place.id),
       sourceId: "places",
       sourceEventId: place.id,
-      category: "place" as const,
-      title: place.title,
-      summary: `${place.note}${headlineNote}`,
+      category: "place",
+      title: conflict ? `Conflict zone — ${place.title}` : place.title,
+      summary: conflict
+        ? `Current headlines name ${place.title}: ${headlines}. The pin marks that area, not the site of an incident, and it is not a Watch The World assessment.`
+        : `Current headlines name it: ${headlines}. ${place.note}`,
       location: {
         name: place.name,
         countryCode: place.countryCode,
         countryName: place.countryName,
         latitude: place.latitude,
         longitude: place.longitude,
-        precision: "representative-area" as const,
+        precision: "representative-area",
       },
-      occurredAt: null,
-      publishedAt: null,
-      updatedAt: null,
+      occurredAt: when,
+      publishedAt: when,
+      updatedAt: when,
       fetchedAt,
       measurements: {},
       significance: null,
-      verificationStatus: "unverified" as const,
+      verificationStatus: "unverified",
       source: {
-        name: place.kind === "conflict" ? "Named reference area" : "Named place",
-        url: place.url,
-        attribution:
-          place.kind === "conflict"
-            ? "A short reference list kept by Watch The World so these widely reported areas can be found on the globe. Not a live sensor and not an assessment."
-            : "Public coordinates of a well-known port or passage. Not a tracking feed.",
+        name: related[0]?.source.name ?? "Public news",
+        url: related[0]?.source.url ?? place.url,
+        attribution: conflict
+          ? "Shown only because a headline in this snapshot names the area. The pin is not a battlefield and not an assessment."
+          : "Shown only because a headline in this snapshot names this port or passage. Not a ship position or a status report.",
       },
-      alsoReportedBy: related.map((event) => ({ name: event.source.name, url: event.source.url })),
+      alsoReportedBy: related.map((event) => ({
+        name: `${event.source.name}: ${event.title}`,
+        url: event.source.url,
+      })),
       tags: ["reference", place.kind],
-    };
-  });
+    });
+  }
+  return events;
 }

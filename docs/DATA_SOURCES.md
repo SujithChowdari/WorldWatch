@@ -11,6 +11,6 @@ Watch The World reads public feeds used by the OSIRIS platform for earthquakes, 
 | NOAA/NWS active alerts | Extreme and severe, United States | ~3 min | Area alerts use a representative point |
 | BBC, Guardian, Al Jazeera, CNA, Africanews RSS | Headlines | ~5 min | No coordinates invented; articles not reproduced |
 | NOAA SWPC alerts | Space-weather alerts | ~5 min | No map point. The NOAA scale is quoted, not reinterpreted |
-| Named places | Widely reported areas, major ports, sea passages | none, local list | Reference pins only. Not tracking, not a threat score |
+| Named places | Conflict zones, ports and straits | none, matched to current headlines | Shown only when a headline names them. Not an incident location and not a threat score |
 
 Country assignment uses the source’s place label (the text after the last comma, or a GDACS country name). Coordinates near a border are not assigned to a country.

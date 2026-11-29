@@ -9,8 +9,16 @@ export const CATEGORY_LABEL: Record<EventCategory, string> = {
   weather: "Weather",
   news: "News",
   space: "Space weather",
-  place: "Place",
+  place: "Conflict zone",
 };
+
+export function recordLabel(event: { category: EventCategory; tags?: string[] }): string {
+  const tags = event.tags ?? [];
+  if (tags.includes("port")) return "Port";
+  if (tags.includes("chokepoint")) return "Strait";
+  if (tags.includes("conflict")) return "Conflict zone";
+  return CATEGORY_LABEL[event.category];
+}
 
 export function whenLabel(iso: string | null): string {
   if (!iso) return "Time not provided";

@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Footer, Shell } from "@/components/worldwatch/shell";
 import { getEvent } from "@/lib/worldwatch/events.functions";
-import { absoluteTime, CATEGORY_LABEL, placeLabel, verificationLabel } from "@/lib/worldwatch/format";
+import { absoluteTime, placeLabel, recordLabel, verificationLabel } from "@/lib/worldwatch/format";
 import { pageMeta } from "@/lib/worldwatch/seo";
 
 export const Route = createFileRoute("/events/$eventId")({
@@ -37,7 +37,7 @@ function EventPage() {
   }
 
   const rows = [
-    ["Category", CATEGORY_LABEL[event.category]],
+    ["Category", recordLabel(event)],
     ["Place", placeLabel(event)],
     ["Occurred", absoluteTime(event.occurredAt)],
     ["Published or observed", absoluteTime(event.publishedAt)],
@@ -49,10 +49,14 @@ function EventPage() {
   return (
     <Shell>
       <main className="mx-auto max-w-2xl px-4 py-8">
-        <p className="text-sm text-muted">{CATEGORY_LABEL[event.category]}</p>
+        <p className="text-sm text-muted">{recordLabel(event)}</p>
         <h1 className="mt-2 text-3xl leading-tight">{event.title}</h1>
         <p className="mt-4 leading-relaxed text-fg">{event.summary}</p>
-        {event.location.precision === "representative-area" ? (
+        {event.tags.includes("conflict") ? (
+          <p className="mt-3 text-sm text-muted">
+            The pin marks the named area, not the place a headline says something happened.
+          </p>
+        ) : event.location.precision === "representative-area" ? (
           <p className="mt-3 text-sm text-muted">The map point represents an alert area, not a precise location.</p>
         ) : null}
         {event.location.latitude === undefined ? (
@@ -98,7 +102,7 @@ function EventPage() {
         </div>
         {event.alsoReportedBy.length > 0 ? (
           <section className="mt-6">
-            <h2 className="text-xl">Also carried by</h2>
+            <h2 className="text-xl">{event.tags.includes("reference") ? "Headlines naming it" : "Also carried by"}</h2>
             <ul className="mt-2 space-y-2 text-sm">
               {event.alsoReportedBy.map((source) => (
                 <li key={source.url}>

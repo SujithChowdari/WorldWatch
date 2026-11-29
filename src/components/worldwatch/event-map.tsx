@@ -1,4 +1,5 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
+import { Maximize2, Minimize2, X } from "lucide-react";
 import type { ExpressionSpecification, GeoJSONSource, Map as MapLibreMap, Popup } from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
 import { placeLabel, recordLabel, whenLabel } from "@/lib/worldwatch/format";
@@ -238,6 +239,7 @@ export function EventMap({
   resetSignal?: number;
 }) {
   const holder = useRef<HTMLDivElement | null>(null);
+  const frame = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<MapLibreMap | null>(null);
   const onSelectRef = useRef(onSelect);
   const fitRef = useRef<{ center: [number, number]; zoom: number }>({ center: [12, 8], zoom: 0.4 });
@@ -268,13 +270,22 @@ export function EventMap({
         style: "https://tiles.openfreemap.org/styles/liberty",
         center: [20, 12],
         zoom: 0.2,
-        attributionControl: {},
+        attributionControl: false,
         fadeDuration: 0,
         canvasContextAttributes: { antialias: true },
         dragRotate: { around: "center", movement: "circular" },
       });
       map.addControl(new maplibregl.NavigationControl({ showCompass: true }), "top-right");
       map.addControl(new maplibregl.GlobeControl(), "top-right");
+      map.addControl(new maplibregl.AttributionControl({ compact: true }), "bottom-right");
+      const root = map.getContainer();
+      root.addEventListener("click", (event) => {
+        const target = event.target;
+        if (!(target instanceof Element) || !target.closest(".maplibregl-ctrl-attrib-button")) return;
+        event.preventDefault();
+        event.stopPropagation();
+        root.parentElement?.classList.toggle("ww-credit-open");
+      });
       let fitted = false;
       let fitting = false;
       const fitGlobe = () => {
@@ -476,54 +487,137 @@ export function EventMap({
     else map.once("idle", push);
   }, [events, selectedId]);
 
+  const [full, setFull] = useState(false);
+  const [keyOpen, setKeyOpen] = useState(true);
+  const nativeFull = useRef(false);
+
+  useEffect(() => {
+    const onChange = () => {
+      const node = frame.current;
+      const native = Boolean(node && document.fullscreenElement === node);
+      if (nativeFull.current && !native) {
+        nativeFull.current = false;
+        setFull(false);
+      }
+    };
+    document.addEventListener("fullscreenchange", onChange);
+    return () => document.removeEventListener("fullscreenchange", onChange);
+  }, []);
+
+  useEffect(() => {
+    const map = mapRef.current;
+    document.documentElement.classList.toggle("map-locked", full);
+    if (!map) return;
+    let frames = 0;
+    let raf = 0;
+    const tick = () => {
+      map.resize();
+      frames += 1;
+      if (frames < 4) raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    const onResize = () => map.resize();
+    window.addEventListener("resize", onResize);
+    window.addEventListener("orientationchange", onResize);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener("resize", onResize);
+      window.removeEventListener("orientationchange", onResize);
+      document.documentElement.classList.remove("map-locked");
+    };
+  }, [full]);
+
+  async function toggleFull() {
+    const node = frame.current;
+    if (!node) return;
+    if (full) {
+      nativeFull.current = false;
+      if (document.fullscreenElement) await document.exitFullscreen().catch(() => undefined);
+      setFull(false);
+      return;
+    }
+    setFull(true);
+    try {
+      await node.requestFullscreen();
+      nativeFull.current = document.fullscreenElement === node;
+    } catch {
+      nativeFull.current = false;
+    }
+  }
+
   return (
-    <div className="relative h-full min-h-72 w-full bg-bg" role="region" aria-label="Global event globe">
+    <div
+      ref={frame}
+      className={full ? "map-frame is-full relative h-full min-h-72 w-full bg-bg" : "map-frame relative h-full min-h-72 w-full bg-bg"}
+      role="region"
+      aria-label="Global event globe"
+    >
       <div ref={holder} className="h-full w-full" />
-      <p className="pointer-events-none absolute right-14 top-3 z-10 max-w-56 rounded-xl bg-bg/80 px-3 py-2 text-right text-xs leading-snug text-fg backdrop-blur-md">
-        Explore live global events, understand developments and discover the stories shaping our world.
-      </p>
-      <p className="pointer-events-none absolute bottom-2 left-2 max-w-xs rounded-lg bg-bg/80 px-2 py-1 text-xs text-muted">
-        Drag to turn the globe. A flame is a satellite hotspot, not a confirmed fire. A diamond is a conflict zone named in a current headline, not the incident itself.
-      </p>
-      <ul className="pointer-events-none absolute bottom-16 right-2 flex max-w-[11rem] flex-wrap justify-end gap-x-2 gap-y-1 rounded-lg bg-bg/80 px-2 py-1 text-[11px] text-fg">
-        <li className="flex items-center gap-1">
-          <svg viewBox="0 0 12 12" className="size-3.5" aria-hidden="true">
-            <path d="M6 1 L11 11 H1 Z" fill="#ff2d4a" />
-          </svg>
-          Quake
-        </li>
-        <li className="flex items-center gap-1">
-          <svg viewBox="0 0 12 14" className="size-3.5" aria-hidden="true">
-            <path d="M6 0 C11 4 10 9 6 13 C2 9 1 4 6 0 Z" fill="#ff8a00" />
-          </svg>
-          Hotspot
-        </li>
-        <li className="flex items-center gap-1">
-          <svg viewBox="0 0 14 12" className="size-3.5" aria-hidden="true">
-            <path d="M3 7 a3 3 0 0 1 2-4 a4 4 0 0 1 7 2 a2 2 0 0 1 0 4 H3 Z" fill="#2f78ff" />
-          </svg>
-          Storm
-        </li>
-        <li className="flex items-center gap-1">
-          <svg viewBox="0 0 12 12" className="size-3.5" aria-hidden="true">
-            <path d="M6 1 L11 6 L6 11 L1 6 Z" fill="#e2b340" />
-          </svg>
-          Conflict
-        </li>
-        <li className="flex items-center gap-1">
-          <svg viewBox="0 0 12 12" className="size-3.5" aria-hidden="true">
-            <circle cx="6" cy="4" r="2.4" fill="#2ad4c3" />
-            <path d="M6 6 V11 M3.5 9.5 H8.5" stroke="#2ad4c3" strokeWidth="1.4" />
-          </svg>
-          Port
-        </li>
-        <li className="flex items-center gap-1">
-          <svg viewBox="0 0 12 12" className="size-3.5" aria-hidden="true">
-            <path d="M1 1 H11 L8 6 L11 11 H1 L4 6 Z" fill="#c084fc" />
-          </svg>
-          Strait
-        </li>
-      </ul>
+      <button
+        type="button"
+        onClick={() => void toggleFull()}
+        className="absolute left-3 top-3 z-10 flex h-9 items-center gap-1.5 rounded-lg bg-bg/90 px-2.5 text-xs text-fg"
+        aria-label={full ? "Exit full screen" : "Show the map full screen"}
+      >
+        {full ? <Minimize2 className="size-4" aria-hidden="true" /> : <Maximize2 className="size-4" aria-hidden="true" />}
+        {full ? "Exit" : "Full screen"}
+      </button>
+      {keyOpen ? (
+        <div className="absolute bottom-10 left-2 z-10 max-w-[16rem] rounded-lg bg-bg/90 px-2 py-1.5 text-[11px] text-fg">
+          <div className="flex items-start justify-between gap-2">
+            <p className="leading-snug text-muted">
+              Drag to turn the globe. A flame is a satellite hotspot, not a confirmed fire. A diamond is a conflict zone named in a current headline, not the incident itself.
+            </p>
+            <button
+              type="button"
+              onClick={() => setKeyOpen(false)}
+              className="grid size-6 shrink-0 place-items-center rounded-md text-fg"
+              aria-label="Close map key"
+            >
+              <X className="size-3.5" aria-hidden="true" />
+            </button>
+          </div>
+          <ul className="mt-1.5 flex flex-wrap gap-x-2 gap-y-1">
+            <li className="flex items-center gap-1">
+              <svg viewBox="0 0 12 12" className="size-3.5" aria-hidden="true">
+                <path d="M6 1 L11 11 H1 Z" fill="#ff2d4a" />
+              </svg>
+              Quake
+            </li>
+            <li className="flex items-center gap-1">
+              <svg viewBox="0 0 12 14" className="size-3.5" aria-hidden="true">
+                <path d="M6 0 C11 4 10 9 6 13 C2 9 1 4 6 0 Z" fill="#ff8a00" />
+              </svg>
+              Hotspot
+            </li>
+            <li className="flex items-center gap-1">
+              <svg viewBox="0 0 14 12" className="size-3.5" aria-hidden="true">
+                <path d="M3 7 a3 3 0 0 1 2-4 a4 4 0 0 1 7 2 a2 2 0 0 1 0 4 H3 Z" fill="#2f78ff" />
+              </svg>
+              Storm
+            </li>
+            <li className="flex items-center gap-1">
+              <svg viewBox="0 0 12 12" className="size-3.5" aria-hidden="true">
+                <path d="M6 1 L11 6 L6 11 L1 6 Z" fill="#e2b340" />
+              </svg>
+              Conflict
+            </li>
+            <li className="flex items-center gap-1">
+              <svg viewBox="0 0 12 12" className="size-3.5" aria-hidden="true">
+                <circle cx="6" cy="4" r="2.4" fill="#2ad4c3" />
+                <path d="M6 6 V11 M3.5 9.5 H8.5" stroke="#2ad4c3" strokeWidth="1.4" />
+              </svg>
+              Port
+            </li>
+            <li className="flex items-center gap-1">
+              <svg viewBox="0 0 12 12" className="size-3.5" aria-hidden="true">
+                <path d="M1 1 H11 L8 6 L11 11 H1 L4 6 Z" fill="#c084fc" />
+              </svg>
+              Strait
+            </li>
+          </ul>
+        </div>
+      ) : null}
     </div>
   );
 }

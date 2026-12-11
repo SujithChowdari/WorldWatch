@@ -31,6 +31,7 @@ export function verifyAdminSession(cookie: string | null | undefined): boolean {
 }
 
 export function adminCookie(token: string, maxAge = 60 * 60 * 24 * 30): string {
-  // Secure is set; browsers allow Secure cookies on localhost.
-  return `admin_session=${token}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${maxAge}`;
+  // Secure only when not in local development (browsers reject Secure cookies on plain http).
+  const secure = process.env.NODE_ENV === "production" ? "; Secure" : "";
+  return `admin_session=${token}; Path=/; HttpOnly${secure}; SameSite=Lax; Max-Age=${maxAge}`;
 }

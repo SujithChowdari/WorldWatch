@@ -19,8 +19,9 @@ export const Route = createFileRoute("/api/track")({
           await sql`insert into visits (path, visitor_id) values (${path}, ${visitorId})`;
           return Response.json({ ok: true });
         } catch (err) {
+          const message = err instanceof Error ? err.message : String(err);
           console.error("[track] failed", err);
-          return Response.json({ ok: false }, { status: 500 });
+          return Response.json({ ok: false, error: message }, { status: 500 });
         }
       },
     },

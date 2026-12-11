@@ -17,3 +17,7 @@ No account is required. Each record stays tied to the public source it came from
 ## Sources
 
 See [docs/DATA_SOURCES.md](docs/DATA_SOURCES.md).
+
+## Admin analytics
+
+A private admin panel is available at `/admin`. It tracks page views and unique visitors (by client-generated visitor id), with overall totals, day-by-day for the last 90 days, weekly, and per-URL counts. Credentials are stored server-side; override with `ADMIN_EMAIL` / `ADMIN_PASSWORD` / `ADMIN_SECRET` environment variables if desired.

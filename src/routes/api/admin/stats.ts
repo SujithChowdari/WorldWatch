@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { getSql } from "@/lib/db";
 import { verifyAdminSession } from "@/lib/admin.server";
+import { ensureVisitsTable } from "@/lib/visits.server";
 
 function getCookie(request: Request, name: string): string | null {
   const cookies = request.headers.get("cookie") || "";
@@ -17,6 +18,7 @@ export const Route = createFileRoute("/api/admin/stats")({
           return Response.json({ error: "Unauthorized" }, { status: 401 });
         }
         try {
+          await ensureVisitsTable();
           const sql = await getSql();
           const overallRows = await sql<
             { total: number; unique_visitors: number }

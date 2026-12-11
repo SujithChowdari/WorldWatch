@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { getSql } from "@/lib/db";
+import { ensureVisitsTable } from "@/lib/visits.server";
 
 export const Route = createFileRoute("/api/track")({
   server: {
@@ -13,6 +14,7 @@ export const Route = createFileRoute("/api/track")({
             typeof body.visitorId === "string"
               ? body.visitorId.slice(0, 100)
               : "anonymous";
+          await ensureVisitsTable();
           const sql = await getSql();
           await sql`insert into visits (path, visitor_id) values (${path}, ${visitorId})`;
           return Response.json({ ok: true });

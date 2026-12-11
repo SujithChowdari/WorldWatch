@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useState, useEffect } from "react";
+import { useState, useEffect, type FormEvent } from "react";
 import { Shell } from "@/components/worldwatch/shell";
 
 type Stats = {
@@ -49,7 +49,7 @@ function AdminPage() {
     void loadStats();
   }, []);
 
-  async function onLogin(e: React.FormEvent) {
+  async function onLogin(e: FormEvent) {
     e.preventDefault();
     setLoading(true);
     setError(null);

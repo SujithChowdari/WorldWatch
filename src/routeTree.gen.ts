@@ -11,17 +11,22 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
+import { Route as AdminRouteImport } from './routes/admin'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as RobotsDottxtRouteImport } from './routes/robots[.]txt'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as SourcesRouteImport } from './routes/sources'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as WorldRouteImport } from './routes/world'
+import { Route as ApiTrackRouteImport } from './routes/api/track'
 import { Route as BriefingTodayRouteImport } from './routes/briefing/today'
 import { Route as CategoryCategoryRouteImport } from './routes/category/$category'
 import { Route as CountryCountryCodeRouteImport } from './routes/country/$countryCode'
 import { Route as EventsIndexRouteImport } from './routes/events/index'
 import { Route as EventsEventIdRouteImport } from './routes/events/$eventId'
+import { Route as ApiAdminLoginRouteImport } from './routes/api/admin/login'
+import { Route as ApiAdminLogoutRouteImport } from './routes/api/admin/logout'
+import { Route as ApiAdminStatsRouteImport } from './routes/api/admin/stats'
 import { Route as ApiWorldwatchBriefingRouteImport } from './routes/api/worldwatch/briefing'
 import { Route as ApiWorldwatchEventsRouteImport } from './routes/api/worldwatch/events'
 import { Route as ApiWorldwatchEventsEventIdRouteImport } from './routes/api/worldwatch/events/$eventId'
@@ -34,6 +39,11 @@ const IndexRoute = IndexRouteImport.update({
 const AboutRoute = AboutRouteImport.update({
   id: '/about',
   path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminRoute = AdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PrivacyRoute = PrivacyRouteImport.update({
@@ -66,6 +76,11 @@ const WorldRoute = WorldRouteImport.update({
   path: '/world',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiTrackRoute = ApiTrackRouteImport.update({
+  id: '/api/track',
+  path: '/api/track',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const BriefingTodayRoute = BriefingTodayRouteImport.update({
   id: '/briefing/today',
   path: '/briefing/today',
@@ -91,6 +106,21 @@ const EventsEventIdRoute = EventsEventIdRouteImport.update({
   path: '/events/$eventId',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiAdminLoginRoute = ApiAdminLoginRouteImport.update({
+  id: '/api/admin/login',
+  path: '/api/admin/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAdminLogoutRoute = ApiAdminLogoutRouteImport.update({
+  id: '/api/admin/logout',
+  path: '/api/admin/logout',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAdminStatsRoute = ApiAdminStatsRouteImport.update({
+  id: '/api/admin/stats',
+  path: '/api/admin/stats',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiWorldwatchBriefingRoute = ApiWorldwatchBriefingRouteImport.update({
   id: '/api/worldwatch/briefing',
   path: '/api/worldwatch/briefing',
@@ -111,17 +141,22 @@ const ApiWorldwatchEventsEventIdRoute =
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/admin': typeof AdminRoute
   '/privacy': typeof PrivacyRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/sources': typeof SourcesRoute
   '/terms': typeof TermsRoute
   '/world': typeof WorldRoute
+  '/api/track': typeof ApiTrackRoute
   '/briefing/today': typeof BriefingTodayRoute
   '/category/$category': typeof CategoryCategoryRoute
   '/country/$countryCode': typeof CountryCountryCodeRoute
   '/events/$eventId': typeof EventsEventIdRoute
   '/events/': typeof EventsIndexRoute
+  '/api/admin/login': typeof ApiAdminLoginRoute
+  '/api/admin/logout': typeof ApiAdminLogoutRoute
+  '/api/admin/stats': typeof ApiAdminStatsRoute
   '/api/worldwatch/briefing': typeof ApiWorldwatchBriefingRoute
   '/api/worldwatch/events': typeof ApiWorldwatchEventsRouteWithChildren
   '/api/worldwatch/events/$eventId': typeof ApiWorldwatchEventsEventIdRoute
@@ -129,17 +164,22 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/admin': typeof AdminRoute
   '/privacy': typeof PrivacyRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/sources': typeof SourcesRoute
   '/terms': typeof TermsRoute
   '/world': typeof WorldRoute
+  '/api/track': typeof ApiTrackRoute
   '/briefing/today': typeof BriefingTodayRoute
   '/category/$category': typeof CategoryCategoryRoute
   '/country/$countryCode': typeof CountryCountryCodeRoute
   '/events/$eventId': typeof EventsEventIdRoute
   '/events': typeof EventsIndexRoute
+  '/api/admin/login': typeof ApiAdminLoginRoute
+  '/api/admin/logout': typeof ApiAdminLogoutRoute
+  '/api/admin/stats': typeof ApiAdminStatsRoute
   '/api/worldwatch/briefing': typeof ApiWorldwatchBriefingRoute
   '/api/worldwatch/events': typeof ApiWorldwatchEventsRouteWithChildren
   '/api/worldwatch/events/$eventId': typeof ApiWorldwatchEventsEventIdRoute
@@ -148,17 +188,22 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/admin': typeof AdminRoute
   '/privacy': typeof PrivacyRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/sources': typeof SourcesRoute
   '/terms': typeof TermsRoute
   '/world': typeof WorldRoute
+  '/api/track': typeof ApiTrackRoute
   '/briefing/today': typeof BriefingTodayRoute
   '/category/$category': typeof CategoryCategoryRoute
   '/country/$countryCode': typeof CountryCountryCodeRoute
   '/events/$eventId': typeof EventsEventIdRoute
   '/events/': typeof EventsIndexRoute
+  '/api/admin/login': typeof ApiAdminLoginRoute
+  '/api/admin/logout': typeof ApiAdminLogoutRoute
+  '/api/admin/stats': typeof ApiAdminStatsRoute
   '/api/worldwatch/briefing': typeof ApiWorldwatchBriefingRoute
   '/api/worldwatch/events': typeof ApiWorldwatchEventsRouteWithChildren
   '/api/worldwatch/events/$eventId': typeof ApiWorldwatchEventsEventIdRoute
@@ -168,17 +213,22 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/about'
+    | '/admin'
     | '/privacy'
     | '/robots.txt'
     | '/sitemap.xml'
     | '/sources'
     | '/terms'
     | '/world'
+    | '/api/track'
     | '/briefing/today'
     | '/category/$category'
     | '/country/$countryCode'
     | '/events/$eventId'
     | '/events/'
+    | '/api/admin/login'
+    | '/api/admin/logout'
+    | '/api/admin/stats'
     | '/api/worldwatch/briefing'
     | '/api/worldwatch/events'
     | '/api/worldwatch/events/$eventId'
@@ -186,17 +236,22 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/about'
+    | '/admin'
     | '/privacy'
     | '/robots.txt'
     | '/sitemap.xml'
     | '/sources'
     | '/terms'
     | '/world'
+    | '/api/track'
     | '/briefing/today'
     | '/category/$category'
     | '/country/$countryCode'
     | '/events/$eventId'
     | '/events'
+    | '/api/admin/login'
+    | '/api/admin/logout'
+    | '/api/admin/stats'
     | '/api/worldwatch/briefing'
     | '/api/worldwatch/events'
     | '/api/worldwatch/events/$eventId'
@@ -204,17 +259,22 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/about'
+    | '/admin'
     | '/privacy'
     | '/robots.txt'
     | '/sitemap.xml'
     | '/sources'
     | '/terms'
     | '/world'
+    | '/api/track'
     | '/briefing/today'
     | '/category/$category'
     | '/country/$countryCode'
     | '/events/$eventId'
     | '/events/'
+    | '/api/admin/login'
+    | '/api/admin/logout'
+    | '/api/admin/stats'
     | '/api/worldwatch/briefing'
     | '/api/worldwatch/events'
     | '/api/worldwatch/events/$eventId'
@@ -223,17 +283,22 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
+  AdminRoute: typeof AdminRoute
   PrivacyRoute: typeof PrivacyRoute
   RobotsDottxtRoute: typeof RobotsDottxtRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   SourcesRoute: typeof SourcesRoute
   TermsRoute: typeof TermsRoute
   WorldRoute: typeof WorldRoute
+  ApiTrackRoute: typeof ApiTrackRoute
   BriefingTodayRoute: typeof BriefingTodayRoute
   CategoryCategoryRoute: typeof CategoryCategoryRoute
   CountryCountryCodeRoute: typeof CountryCountryCodeRoute
   EventsEventIdRoute: typeof EventsEventIdRoute
   EventsIndexRoute: typeof EventsIndexRoute
+  ApiAdminLoginRoute: typeof ApiAdminLoginRoute
+  ApiAdminLogoutRoute: typeof ApiAdminLogoutRoute
+  ApiAdminStatsRoute: typeof ApiAdminStatsRoute
   ApiWorldwatchBriefingRoute: typeof ApiWorldwatchBriefingRoute
   ApiWorldwatchEventsRoute: typeof ApiWorldwatchEventsRouteWithChildren
 }
@@ -252,6 +317,13 @@ declare module '@tanstack/react-router' {
       path: '/about'
       fullPath: '/about'
       preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin': {
+      id: '/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AdminRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/privacy': {
@@ -296,6 +368,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WorldRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/track': {
+      id: '/api/track'
+      path: '/api/track'
+      fullPath: '/api/track'
+      preLoaderRoute: typeof ApiTrackRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/briefing/today': {
       id: '/briefing/today'
       path: '/briefing/today'
@@ -329,6 +408,27 @@ declare module '@tanstack/react-router' {
       path: '/events/$eventId'
       fullPath: '/events/$eventId'
       preLoaderRoute: typeof EventsEventIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/admin/login': {
+      id: '/api/admin/login'
+      path: '/api/admin/login'
+      fullPath: '/api/admin/login'
+      preLoaderRoute: typeof ApiAdminLoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/admin/logout': {
+      id: '/api/admin/logout'
+      path: '/api/admin/logout'
+      fullPath: '/api/admin/logout'
+      preLoaderRoute: typeof ApiAdminLogoutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/admin/stats': {
+      id: '/api/admin/stats'
+      path: '/api/admin/stats'
+      fullPath: '/api/admin/stats'
+      preLoaderRoute: typeof ApiAdminStatsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/worldwatch/briefing': {
@@ -369,29 +469,25 @@ const ApiWorldwatchEventsRouteWithChildren =
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
+  AdminRoute: AdminRoute,
   PrivacyRoute: PrivacyRoute,
   RobotsDottxtRoute: RobotsDottxtRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   SourcesRoute: SourcesRoute,
   TermsRoute: TermsRoute,
   WorldRoute: WorldRoute,
+  ApiTrackRoute: ApiTrackRoute,
   BriefingTodayRoute: BriefingTodayRoute,
   CategoryCategoryRoute: CategoryCategoryRoute,
   CountryCountryCodeRoute: CountryCountryCodeRoute,
   EventsEventIdRoute: EventsEventIdRoute,
   EventsIndexRoute: EventsIndexRoute,
+  ApiAdminLoginRoute: ApiAdminLoginRoute,
+  ApiAdminLogoutRoute: ApiAdminLogoutRoute,
+  ApiAdminStatsRoute: ApiAdminStatsRoute,
   ApiWorldwatchBriefingRoute: ApiWorldwatchBriefingRoute,
   ApiWorldwatchEventsRoute: ApiWorldwatchEventsRouteWithChildren,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
-
-import type { getRouter } from './router.tsx'
-import type { createStart } from '@tanstack/react-start'
-declare module '@tanstack/react-start' {
-  interface Register {
-    ssr: true
-    router: Awaited<ReturnType<typeof getRouter>>
-  }
-}

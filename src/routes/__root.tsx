@@ -1,6 +1,7 @@
 import { createRootRoute, HeadContent, Outlet, Scripts } from "@tanstack/react-router";
 import { AuthProvider } from "@/lib/auth/provider";
 import { PreviewHostBridge } from "@/components/preview-host-bridge";
+import { VisitTracker } from "@/components/visit-tracker";
 import { DEFAULT_DESCRIPTION, websiteJsonLd } from "@/lib/worldwatch/seo";
 import appCss from "../styles.css?url";
 
@@ -46,6 +47,7 @@ function RootComponent() {
       </head>
       <body>
         <PreviewHostBridge />
+        <VisitTracker />
         <AuthProvider>
           <Outlet />
         </AuthProvider>
